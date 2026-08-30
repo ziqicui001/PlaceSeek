@@ -68,6 +68,23 @@ Prerequisites beyond `requirements.txt`:
 Every fixed constant these scripts use is in `configs/pipeline.yaml`, and each
 block there names the script it was read from.
 
+## Retraining the perception encoder
+
+The LoRA adaptation on Place Pulse 2.0 is independent of the street-view
+pipeline and needs only PP2 imagery and a GPU:
+
+```bash
+cd src/aam/train_pp2
+python train_pp2_lora_image_only_vitl14.py --root /path/to/pp2 --amp \
+  --epochs 5 --steps_per_epoch 200 --lr 5e-5 --save_every_epoch
+python eval_pp2_compare_all_models.py     # adapted model vs four baselines
+```
+
+`src/aam/train_pp2/README.md` explains the setup, and every hyper-parameter is
+in `configs/lora_pp2.yaml`. Two caveats: the PP2 pair files are not
+redistributed here, and the batch size used for the released checkpoint is
+unresolved, so a retrained encoder may not exactly match the reported 65.7%.
+
 ## Baselines
 
 The four comparison methods are independent entry points, each embedding the

@@ -1,0 +1,43 @@
+model,split,concept,n_pairs,win_rate,margin_mean
+openclip_ViT-B-32_baseline,test,livelier,7070,0.5758132956152758,0.004343788139522076
+openclip_ViT-B-32_baseline,test,more beautiful,4380,0.5296803652968036,0.0021811500191688538
+openclip_ViT-B-32_baseline,test,more boring,2608,0.45858895705521474,-0.00276968814432621
+openclip_ViT-B-32_baseline,test,more depressing,2812,0.47190611664295873,-0.0014160927385091782
+openclip_ViT-B-32_baseline,test,safer,9713,0.5564707093585916,0.0031128546688705683
+openclip_ViT-B-32_baseline,test,wealthier,3295,0.5626707132018209,0.003453765530139208
+openclip_ViT-B-32_baseline,test,macro_avg,29878,0.5258550261951108,0.0023654168471693993
+openclip_ViT-B-32_finetuned_lora,test,livelier,7070,0.64002828854314,0.0023859350476413965
+openclip_ViT-B-32_finetuned_lora,test,more beautiful,4380,0.6908675799086758,0.00393683323636651
+openclip_ViT-B-32_finetuned_lora,test,more boring,2608,0.6035276073619632,0.0025726647581905127
+openclip_ViT-B-32_finetuned_lora,test,more depressing,2812,0.6621621621621622,0.005029715597629547
+openclip_ViT-B-32_finetuned_lora,test,safer,9713,0.6446000205909606,0.002578499261289835
+openclip_ViT-B-32_finetuned_lora,test,wealthier,3295,0.6819423368740516,0.004385216161608696
+openclip_ViT-B-32_finetuned_lora,test,macro_avg,29878,0.6538546659068255,0.0031614971812814474
+openclip_ViT-L-14_baseline,test,livelier,7070,0.5558698727015559,0.002919915597885847
+openclip_ViT-L-14_baseline,test,more beautiful,4380,0.5568493150684931,0.0027935628313571215
+openclip_ViT-L-14_baseline,test,more boring,2608,0.47699386503067487,-0.0008850909653119743
+openclip_ViT-L-14_baseline,test,more depressing,2812,0.4950213371266003,-0.00011856919445563108
+openclip_ViT-L-14_baseline,test,safer,9713,0.5557500257387007,0.0025105122476816177
+openclip_ViT-L-14_baseline,test,wealthier,3295,0.5292867981790592,0.0011375743197277188
+openclip_ViT-L-14_baseline,test,macro_avg,29878,0.528295202307514,0.001953637693077326
+openclip_ViT-L-14_finetuned_lora,test,livelier,7070,0.6458274398868459,0.0026414301246404648
+openclip_ViT-L-14_finetuned_lora,test,more beautiful,4380,0.6863013698630137,0.005042297765612602
+openclip_ViT-L-14_finetuned_lora,test,more boring,2608,0.6154141104294478,0.001534166862256825
+openclip_ViT-L-14_finetuned_lora,test,more depressing,2812,0.6493598862019915,0.005359968636184931
+openclip_ViT-L-14_finetuned_lora,test,safer,9713,0.6583959641717286,0.003413693280890584
+openclip_ViT-L-14_finetuned_lora,test,wealthier,3295,0.6858877086494689,0.005231918301433325
+openclip_ViT-L-14_finetuned_lora,test,macro_avg,29878,0.6568644132004161,0.003689332865178585
+eva_baseline__EVA02-L-14-336__merged2b_s6b_b61k,test,livelier,7070,0.5497878359264498,0.002548736985772848
+eva_baseline__EVA02-L-14-336__merged2b_s6b_b61k,test,more beautiful,4380,0.5116438356164383,0.0006805072771385312
+eva_baseline__EVA02-L-14-336__merged2b_s6b_b61k,test,more boring,2608,0.4578220858895706,-0.0020268443040549755
+eva_baseline__EVA02-L-14-336__merged2b_s6b_b61k,test,more depressing,2812,0.5195590327169275,0.0006617901963181794
+eva_baseline__EVA02-L-14-336__merged2b_s6b_b61k,test,safer,9713,0.5177597034901679,0.001010563806630671
+eva_baseline__EVA02-L-14-336__merged2b_s6b_b61k,test,wealthier,3295,0.47830045523520487,-0.00164214672986418
+eva_baseline__EVA02-L-14-336__merged2b_s6b_b61k,test,macro_avg,29878,0.5058121581457932,0.0007356539135798812
+siglip_baseline__ViT-SO400M-14-SigLIP__webli,test,livelier,7070,0.5509193776520509,0.003955145366489887
+siglip_baseline__ViT-SO400M-14-SigLIP__webli,test,more beautiful,4380,0.563013698630137,0.0049648224376142025
+siglip_baseline__ViT-SO400M-14-SigLIP__webli,test,more boring,2608,0.46894171779141103,-0.002782323630526662
+siglip_baseline__ViT-SO400M-14-SigLIP__webli,test,more depressing,2812,0.4829302987197724,-0.0019265494775027037
+siglip_baseline__ViT-SO400M-14-SigLIP__webli,test,safer,9713,0.5592504890353135,0.004492599982768297
+siglip_baseline__ViT-SO400M-14-SigLIP__webli,test,wealthier,3295,0.560546282245827,0.005028455052524805
+siglip_baseline__ViT-SO400M-14-SigLIP__webli,test,macro_avg,29878,0.5309336440124187,0.003254583105444908

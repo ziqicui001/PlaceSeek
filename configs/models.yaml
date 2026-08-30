@@ -32,10 +32,24 @@ qwen3_vl:
   sampling: greedy
 
 siglip:
-  role: baseline encoder
+  role: baseline encoder for street-view retrieval
   variant: SigLIP SO400M
-  huggingface_id: TODO
-  loader: src/baselines/siglip/embed_siglip.py
+  huggingface_id: google/siglip-so400m-patch14-384
+  loader: src/baselines/siglip/embed_siglip.py (transformers AutoModel)
+
+siglip_pp2_baseline:
+  role: baseline in the Place Pulse 2.0 win-rate comparison
+  # Same architecture as above but loaded through open_clip rather than
+  # transformers, so the checkpoint tag is recorded separately.
+  library: open_clip
+  model_name: ViT-SO400M-14-SigLIP
+  pretrained: webli
+
+eva_pp2_baseline:
+  role: baseline in the Place Pulse 2.0 win-rate comparison
+  library: open_clip
+  model_name: EVA02-L-14-336
+  pretrained: merged2b_s6b_b61k
 
 intent_parser_llm:
   role: intent parser

@@ -35,10 +35,10 @@ Section numbers refer to the SIGSPATIAL '26 paper.
 
 | Paper says | Value | Artifact |
 |---|---|---|
-| LoRA adapters on the image encoder, text encoder frozen | — | `configs/lora_pp2.yaml` |
+| LoRA adapters on the image encoder, text encoder frozen | r=8, α=16, dropout 0, on `attn.out_proj` + `mlp.c_fc` + `mlp.c_proj` | `configs/lora_pp2.yaml`, `src/aam/train_pp2/lora_utils.py` |
 | Supervision is Place Pulse 2.0, six dimensions | safer, livelier, more beautiful, wealthier, more depressing, more boring | `configs/lora_pp2.yaml` → `supervision` |
-| LoRA learning rate and batch size | 1e-4, 60 | `configs/lora_pp2.yaml` → `optimization` |
-| Adapted model reaches 65.7% macro-average win rate vs 50.6–53.1% | — | not reproducible here yet — `docs/known-gaps.md` |
+| LoRA learning rate and batch size | actually 5e-5; batch unresolved | `results/pp2_winrate/train_log.csv` — the paper's 1e-4 is wrong, see `docs/known-gaps.md` |
+| Adapted model reaches 65.7% macro-average win rate vs 50.6–53.1% | 0.6569 vs 0.5058–0.5309 | `results/pp2_winrate/metrics_summary.csv` |
 | Terms are represented by PP2 axis projection plus direct prompt similarity | — | `src/aam/M4M5_rerank_abstract_projection.py` |
 | Final weights (ω_phys, ω_aff, ω_clip) | (0.65, 0.25, 0.10) | `configs/pipeline.yaml` → `final_ranking` |
 | Ties broken by raw affective then CLIP similarity | — | `configs/pipeline.yaml` → `tie_break` |

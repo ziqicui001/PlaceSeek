@@ -40,7 +40,15 @@ Some results appear in the text rather than a table. Their provenance:
 | MI1 hardest at 40.0% Precision@5, physical 3.31 vs affective 2.67 | same, per-query breakdown |
 | 100% Precision@5 on six of ten tasks, best or tied on eight | same |
 | Fleiss' kappa 0.522 overall, 0.631 physical, 0.430 affective, over 903 pairs | `eval/scripts/build_three_annotator_gt.py` |
-| AAM pairwise win rate 65.7% vs 50.6–53.1% baselines | not yet reproducible here — see `docs/known-gaps.md` |
+| AAM pairwise win rate 65.7% vs 50.6–53.1% baselines | `pp2_winrate/metrics_summary.csv` |
+
+## Perception adaptation
+
+`pp2_winrate/` holds the Place Pulse 2.0 evaluation behind the AAM.
+`metrics_summary.csv` is the test-split comparison against four baselines that
+the paper condenses into one sentence, `per_concept.csv` breaks it down by
+perception dimension, and `train_log.csv` is the training curve including the
+learning rate at every logged step. The code is in `src/aam/train_pp2/`.
 
 ## Map
 

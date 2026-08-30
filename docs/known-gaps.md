@@ -1,33 +1,32 @@
 # Known gaps
 
-Things the paper states that this repository does not yet fully support.
-Keeping the list explicit is more useful than letting a reader discover the
-holes one directory at a time.
+Things the paper states that this repository does not fully support, and the
+places where the paper and the recorded runs disagree. Keeping the list
+explicit is more useful than letting a reader discover the holes one directory
+at a time.
 
-## LoRA training is not included
+## The paper's LoRA learning rate does not match the run
 
-The paper reports that adapting OpenCLIP ViT-L/14 with LoRA on Place Pulse 2.0
-raises the macro-average pairwise win rate to 65.7%. The released pipeline
-loads the resulting checkpoint (`epoch04_merged_full.pt`, LoRA already merged
-into the base weights) but the training script that produced it is not in this
-repository, and neither is the checkpoint itself.
+Section 2.3 says "LoRA uses a learning rate of $10^{-4}$ and batch size 60."
+The training log disagrees on the learning rate: all 105 logged steps across
+five epochs record `5e-05`, and there is no scheduler anywhere in the training
+loop, so the rate never changed. The evidence is in
+`results/pp2_winrate/train_log.csv`, column `lr`.
 
-The consequence is concrete: `configs/lora_pp2.yaml` records the learning rate
-and batch size from the paper and infers four epochs from the checkpoint name,
-but rank, alpha, dropout, target modules, optimizer, schedule, loss
-formulation, data split and seed are all marked `TODO`. Nobody can currently
-reproduce the adapted encoder, and therefore nobody can reproduce the AAM
-component or the FT-CLIP baseline from scratch.
+`configs/lora_pp2.yaml` records 5e-5. The paper text is what needs correcting.
 
-Resolving this means adding the training script and publishing the checkpoint,
-then replacing every `TODO` in `configs/lora_pp2.yaml`.
+## The batch size cannot be confirmed either way
 
-## The 65.7% win-rate evaluation is not reproducible
+Batches are class-balanced: `BalancedBatchSampler` draws `per_concept` examples
+from each of the six PP2 concepts, so the batch is always `6 * per_concept`.
+The paper's 60 implies `per_concept 10`; the invocation documented at the top
+of `train_pp2_lora_image_only_vitl14.py` uses `per_concept 4`, which gives 24.
 
-The held-out PP2 comparison against four vision-language baselines is reported
-in one sentence of the paper. The script that computed it, the test split, and
-the per-dimension numbers behind the macro-average are all missing. Follows
-directly from the gap above.
+That documented invocation agrees with the log on learning rate, epoch count
+and steps per epoch, which is weak evidence for 24. But the run arguments were
+never saved to the checkpoint, and `per_concept` leaves no trace in the log, so
+neither value can be confirmed. `configs/lora_pp2.yaml` marks it unresolved
+rather than guessing.
 
 ## The paper names the wrong intent parser
 
@@ -40,22 +39,46 @@ queries, record `"model": "gpt-4.1"`, and `gpt-4.1` is also the default in
 `configs/models.yaml` records `gpt-4.1` because that is what the evidence
 supports. The paper text is the thing that needs correcting.
 
-## Model variants are underspecified
+## Model weights are not released
 
-`configs/models.yaml` pins Qwen3-VL and OpenCLIP exactly, but three entries are
-still `TODO`: the GroundingDINO checkpoint variant, the SigLIP SO400M
-Hugging Face identifier, and the GPT-4o snapshot and temperature used for
-intent parsing. Results are sensitive to all three, and "GPT-4o" without a
-snapshot date is not reproducible in practice.
+Two artifacts exist and neither is currently published:
+
+- the LoRA adapter, `epoch04_lora.pt`, 9.0 MB — small enough to commit directly
+- the merged full model, `epoch04_merged_full.pt`, 1.6 GB
+
+Without one of them, three rows of Table 1 cannot be reproduced: FT-CLIP,
+PlaceSeek w/o SGM, and the full model. Training from scratch is possible with
+the code in `src/aam/train_pp2/`, but the unresolved batch size above means a
+retrained encoder would not exactly match the released numbers.
+
+## Place Pulse pair files are not redistributed
+
+`src/aam/train_pp2/splits/` gives the image ids in each split, but the pair
+files that pair them with vote outcomes (`pairs_{train,val,test}.jsonl`,
+9–206 MB) are derived Place Pulse 2.0 data and are not included here. Rebuild
+them from the original PP2 release, or ask the authors.
+
+The consequence is that the 65.7% test-split win rate can be inspected in
+`results/pp2_winrate/metrics_summary.csv` but not recomputed from this
+repository alone.
+
+## GroundingDINO checkpoint variant is unrecorded
+
+`configs/models.yaml` pins every other model exactly, but the specific
+GroundingDINO checkpoint (`groundingdino_swint_ogc` or otherwise) does not
+appear in any script or output. Detection thresholds are known; the weights are
+not.
 
 ## Scripts still assume the original workspace layout
 
 The pipeline scripts were written against a flat research workspace with
 directories named `1.1_retrieval_Openclip`, `7_QueryTasks`, `3_Rerank` and so
-on, and several resolve paths as `REPO_ROOT / "7_QueryTasks" / ...`. Those
-defaults do not match the layout of this repository, so most scripts need their
-input and output roots passed explicitly on the command line. Every script
-exposes flags for this; none of them has been re-pointed at the new tree yet.
+on, and several resolve paths as `REPO_ROOT / "7_QueryTasks" / ...`. The
+training code under `src/aam/train_pp2/` similarly expects to sit at the root
+of a separate PP2 project with `processed_73/` and `image/` beside it. None of
+this matches the layout here, so most scripts need their input and output roots
+passed explicitly. Every script exposes flags for it; none has been re-pointed
+at the new tree.
 
 ## Nothing runs end to end without imagery
 

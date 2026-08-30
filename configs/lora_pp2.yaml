@@ -1,52 +1,98 @@
 # PlaceSeek — LoRA adaptation of OpenCLIP on Place Pulse 2.0
 #
-# The paper reports only the learning rate and batch size. The remaining
-# hyper-parameters are recorded here because they cannot be recovered from the
-# paper alone.
+# The paper reports only a learning rate and a batch size. Everything below was
+# read back from the training run itself: the adapter checkpoint stores its own
+# LoRA config, and the training log records the learning rate at every step.
+# Where the paper and the run disagree, the run is recorded here and the
+# disagreement is noted in docs/known-gaps.md.
 #
-# !! INCOMPLETE !! The training script that produced the released checkpoint is
-# not yet part of this repository, and the fields marked TODO below must be
-# filled in from the original training run before this file can be trusted.
-# See docs/known-gaps.md.
+# Training code: src/aam/train_pp2/
 
-base_model: openclip_vit_l14           # see configs/models.yaml
-checkpoint: epoch04_merged_full.pt     # LoRA merged into the base weights
-checkpoint_release: TODO               # URL once the weights are published
+base_model: openclip_vit_l14           # ViT-L-14 / openai, see configs/models.yaml
+training_script: src/aam/train_pp2/train_pp2_lora_image_only_vitl14.py
 
 adaptation:
-  # The text encoder stays frozen so that zero-shot text retrieval keeps
-  # working; only the image tower is adapted.
+  # LoRA is injected into the visual tower only; the text encoder is frozen so
+  # that zero-shot text retrieval keeps working. mark_only_lora_trainable()
+  # freezes every other parameter, including logit_scale by default.
   image_encoder: lora
   text_encoder: frozen
-  rank: TODO
-  alpha: TODO
-  dropout: TODO
-  target_modules: TODO                 # e.g. [q_proj, k_proj, v_proj, out_proj]
+  rank: 8                              # r
+  alpha: 16
+  dropout: 0.0
+  target: attn_out_mlp
+  target_modules:                      # per visual transformer block
+    - attn.out_proj
+    - mlp.c_fc
+    - mlp.c_proj
+  # 24 blocks x 3 modules x {A, B} = 144 adapter tensors
+  adapter_tensors: 144
+  adapter_size_mb: 9.0
+  implementation: src/aam/train_pp2/lora_utils.py   # hand-rolled, not peft
+  source: checkpoints_lora_vitl14/epoch04_lora.pt (field "lora_cfg")
 
 optimization:
-  learning_rate: 1.0e-4                # reported in the paper
-  batch_size: 60                       # reported in the paper
-  optimizer: TODO
-  weight_decay: TODO
-  lr_schedule: TODO
-  warmup_steps: TODO
-  epochs: 4                            # inferred from the checkpoint name
-  precision: TODO
-  seed: TODO
+  optimizer: AdamW
+  # Constant throughout training. All 105 logged steps record 5e-5; there is no
+  # scheduler in the training loop. The paper says 1e-4 — see docs/known-gaps.md.
+  learning_rate: 5.0e-5
+  lr_schedule: none
+  warmup_steps: 0
+  weight_decay: 0.05
+  grad_clip: 1.0
+  precision: amp (torch.cuda.amp autocast + GradScaler)
+  seed: 42
+  epochs: 5
+  steps_per_epoch: 200
+  # Batches are class-balanced: BalancedBatchSampler draws `per_concept`
+  # examples from each of the six PP2 concepts, so batch = 6 * per_concept.
+  # The invocation documented in the training script uses per_concept 4, giving
+  # a batch of 24; the paper says 60, which would be per_concept 10. The run
+  # arguments were not saved, so this one value is unresolved.
+  batch_size: unresolved               # 24 or 60, see docs/known-gaps.md
+  batch_composition: 6 concepts x per_concept
+  evidence: results/pp2_winrate/train_log.csv
+
+objective:
+  # Pairwise logistic loss on the similarity margin between the winning and
+  # losing image of a PP2 comparison, scaled by the CLIP logit scale.
+  loss: -logsigmoid(logit_scale * (sim_pos - sim_neg))
+  formulation: pairwise ranking over PP2 vote pairs
 
 supervision:
   dataset: Place Pulse 2.0
   citation: Dubey et al., ECCV 2016
   download: http://placepulse.media.mit.edu/
-  # Pairwise "which image looks more X?" judgments on six dimensions.
-  dimensions: [safer, livelier, more_beautiful, wealthier, more_depressing, more_boring]
-  objective: TODO                      # pairwise ranking loss formulation
-  split_strategy: TODO
-  split_seed: TODO
+  concepts: [safer, livelier, more beautiful, wealthier, more depressing, more boring]
+  prompt_banks:
+    eval: src/aam/train_pp2/prompt_bank_main.json
+    train_augmentation: src/aam/train_pp2/prompt_bank_train_aug.json
+  split_ids: src/aam/train_pp2/splits/       # image ids per split
+  # The pair files themselves (pairs_{train,val,test}.jsonl) are derived PP2
+  # data and are not redistributed here; see docs/known-gaps.md.
+
+checkpoint:
+  selected: epoch 4 of 5
+  # Epoch 4 was best on the 2,000-pair fast validation subset (0.6847 vs 0.6801
+  # at epoch 5); see results/pp2_winrate/train_log.csv.
+  adapter: checkpoints_lora_vitl14/epoch04_lora.pt          # 9.0 MB, not released
+  merged: epoch04_merged_full.pt                            # 1.6 GB, not released
+  merge_script: src/aam/train_pp2/merge_one_lora_checkpoint_vitl14.py
+  release: undecided                   # see docs/known-gaps.md
 
 reported_result:
-  # Macro-average pairwise win rate on the held-out test split.
+  # Held-out test split, 29,878 pairs, 3-prompt ensembling.
   metric: macro_average_pairwise_win_rate
-  placeseek_adapted: 0.657
-  baseline_range: [0.506, 0.531]       # four vision-language baselines
-  evidence: TODO                       # per-dimension table to be added
+  split: test
+  n_pairs: 29878
+  prompt_k: 3
+  placeseek_adapted: 0.6569            # paper rounds this to 65.7%
+  baselines:
+    EVA02-L-14-336: 0.5058
+    OpenCLIP ViT-B-32: 0.5259
+    OpenCLIP ViT-L-14: 0.5283
+    SigLIP SO400M-14: 0.5309
+  # The paper's "50.6-53.1%" is the range across these four.
+  evidence: results/pp2_winrate/metrics_summary.csv
+  per_concept: results/pp2_winrate/per_concept.csv
+  eval_script: src/aam/train_pp2/eval_pp2_compare_all_models.py

@@ -1,0 +1,74 @@
+{
+    "safer": [
+      "a safer street",
+      "a street that feels safer",
+      "a street that looks safer",
+      "a street with higher perceived safety",
+      "a street that seems safer to walk on",
+      "a street where pedestrians feel safer",
+      "a street with fewer safety concerns",
+      "a street that appears safer overall",
+      "a street that gives a safer impression",
+      "a street that seems more secure"
+    ],
+    "livelier": [
+      "a livelier street",
+      "a street that feels livelier",
+      "a street that looks livelier",
+      "a street with more activity",
+      "a street that seems more lively",
+      "a street that feels more vibrant",
+      "a street that looks more vibrant",
+      "a bustling street",
+      "a street with more interesting life",
+      "a street that feels more energetic"
+    ],
+    "wealthier": [
+      "a wealthier street",
+      "a street that looks wealthier",
+      "a street in a wealthier area",
+      "a street with higher perceived affluence",
+      "a street that seems more affluent",
+      "an upscale street",
+      "a street that looks more upscale",
+      "a street that appears more prosperous",
+      "a street with signs of higher income",
+      "a street that feels more affluent"
+    ],
+    "more beautiful": [
+      "a more beautiful street",
+      "a street that looks more beautiful",
+      "a street that feels more beautiful",
+      "a street with more aesthetic appeal",
+      "a street that seems more visually appealing",
+      "a prettier street",
+      "a more attractive street",
+      "a street with nicer visual appearance",
+      "a street that appears more aesthetically pleasing",
+      "a street that looks more attractive"
+    ],
+    "more boring": [
+      "a more boring street",
+      "a street that feels more boring",
+      "a street that looks more boring",
+      "a dull street",
+      "a monotonous street",
+      "an uninteresting street",
+      "a street that feels less engaging",
+      "a street that seems less stimulating",
+      "a street that feels more tedious",
+      "a street that appears more mundane"
+    ],
+    "more depressing": [
+      "a more depressing street",
+      "a street that feels more depressing",
+      "a street that looks more depressing",
+      "a gloomy street",
+      "a bleak street",
+      "a street that feels more sad",
+      "a street that seems more dismal",
+      "a street that feels more downbeat",
+      "a street with a more gloomy atmosphere",
+      "a street that appears more depressing"
+    ]
+  }

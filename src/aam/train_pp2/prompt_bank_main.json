@@ -1,0 +1,44 @@
+{
+    "safer": [
+      "a safer street",
+      "a street that feels safer",
+      "a street that looks safer",
+      "a street with higher perceived safety",
+      "a street that seems safer to walk on"
+    ],
+    "livelier": [
+      "a livelier street",
+      "a street that feels livelier",
+      "a street that looks livelier",
+      "a street with more activity",
+      "a street that seems more lively"
+    ],
+    "wealthier": [
+      "a wealthier street",
+      "a street that looks wealthier",
+      "a street in a wealthier area",
+      "a street with higher perceived affluence",
+      "a street that seems more affluent"
+    ],
+    "more beautiful": [
+      "a more beautiful street",
+      "a street that looks more beautiful",
+      "a street that feels more beautiful",
+      "a street with more aesthetic appeal",
+      "a street that seems more visually appealing"
+    ],
+    "more boring": [
+      "a more boring street",
+      "a street that feels more boring",
+      "a street that looks more boring",
+      "a dull street",
+      "a monotonous street"
+    ],
+    "more depressing": [
+      "a more depressing street",
+      "a street that feels more depressing",
+      "a street that looks more depressing",
+      "a gloomy street",
+      "a bleak street"
+    ]
+  }

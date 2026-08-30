@@ -1,0 +1,20 @@
+{
+  "checkpoint": "D:\\AAG\\PP2\\checkpoints_lora_vitl14\\epoch04_lora.pt",
+  "epoch": 4,
+  "saved_macro_avg": NaN,
+  "model": "ViT-L-14",
+  "pretrained": "openai",
+  "lora_target": "attn_out_mlp",
+  "prompt_k_eval": 3,
+  "eval_batch_size": 48,
+  "val_size": 30030,
+  "metrics": {
+    "livelier": 0.6503848845346396,
+    "more beautiful": 0.6920897284533648,
+    "more boring": 0.6075471698113207,
+    "more depressing": 0.6675126903553299,
+    "safer": 0.6573022312373226,
+    "wealthier": 0.6957421643997634,
+    "macro_avg": 0.6617631447986235
+  }
+}

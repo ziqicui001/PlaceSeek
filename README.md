@@ -65,6 +65,7 @@ src/
   intent/      query -> structured retrieval specification (LLM parser)
   sgm/         coarse CLIP retrieval, GroundingDINO, Qwen3-VL verification
   aam/         PP2 axis projection and affective scoring
+    train_pp2/   LoRA adaptation of OpenCLIP on human perception judgments
   rerank/      hard physical gate, rule-aware scoring, final fusion
   baselines/   CLIP, FT-CLIP, SigLIP, VQA (Qwen3)
   data_prep/   panorama to four perspective views
