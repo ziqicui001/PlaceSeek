@@ -1,0 +1,4 @@
+walkable street
+historic building
+vintage-style
+vintage-style historic buildings

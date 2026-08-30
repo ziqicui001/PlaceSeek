@@ -1,0 +1,3 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+well-maintained street,should,inferred_from_concept,spatial affordance,wealthy,"Rule B: 'Wealthy' streets are usually characterized by well-maintained, clean sidewalks or pavements."
+elegant building facade,should,inferred_from_concept,object,safe,"Rule B: 'Safe' streets commonly offer visible street lighting, which is a concrete feature associated with the perception of safety."

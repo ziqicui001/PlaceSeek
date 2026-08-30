@@ -1,0 +1,45 @@
+{
+  "task_id": "M2",
+  "query": "I want to find a modern urban place with visible skyscrapers around me.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed\\M2\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "skyscraper",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "a skyscraper",
+          "skyscrapers",
+          "skyscraper buildings",
+          "many skyscrapers",
+          "tall skyscrapers",
+          "skyscrapers around",
+          "skyscrapers in the city",
+          "modern skyscrapers",
+          "high-rise buildings",
+          "skyline filled with skyscrapers"
+        ],
+        "expansion_notes": "Expanded to include singular, plural, and contextual phrases highlighting the presence of skyscrapers, their 'modern' aspect, and their role in an urban skyline."
+      },
+      {
+        "term": "modern",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "modern place",
+          "modern streetscape",
+          "modern architecture",
+          "contemporary urban design",
+          "a place with modern style",
+          "modern cityscape",
+          "modern buildings",
+          "a modern urban setting"
+        ],
+        "expansion_notes": "Expanded to include phrases tying 'modern' to built environment, focusing on architecture, streetscape, and style of the place as perceived."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-15T21:28:02.829524+00:00"
+}

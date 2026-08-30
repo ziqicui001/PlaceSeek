@@ -1,0 +1,3 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+comfortable,positive,inferred_from_archetype,comfort,tree-lined shaded path suitable for jogging,Rule C: Archetype is shaded jogging path. Runners typically seek physical comfort from shade and a pleasant running surface.
+pleasant,positive,inferred_from_archetype,pleasantness,tree-lined shaded path suitable for jogging,"Rule C: Archetype is shaded jogging path. Tree-lined, shaded paths are chosen for their overall pleasant, enjoyable atmosphere."

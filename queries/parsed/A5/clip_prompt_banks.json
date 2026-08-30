@@ -1,0 +1,109 @@
+{
+  "task_id": "A5",
+  "query": "I'm looking for a lively waterside place in the city.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\A5\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "water",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "waterfront",
+          "river view",
+          "canal side",
+          "lakeside",
+          "a quay with water",
+          "a body of water",
+          "urban waterway",
+          "riverbank",
+          "city water edge",
+          "waterside street"
+        ],
+        "expansion_notes": "Expanded to include various visible urban water types and direct, concise referents, as 'water' in a city may cover rivers, lakes, canals, or similar."
+      },
+      {
+        "term": "crowd",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "a crowd outdoors",
+          "group of people walking",
+          "busy crowd on the street",
+          "people gathering by the water",
+          "crowds along a promenade",
+          "lively urban crowd",
+          "outdoor crowd scene",
+          "bustling street with people",
+          "people socializing outdoors"
+        ],
+        "expansion_notes": "Variants include explicit crowds, busy groups, and contextualized people near water or outdoors, covering how crowd presence is visually signaled."
+      },
+      {
+        "term": "promenade",
+        "kind": "physical",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "waterfront promenade",
+          "riverside walkway",
+          "urban promenade",
+          "city riverside path",
+          "pedestrian promenade by the water",
+          "boardwalk",
+          "promenade with seating",
+          "wide waterside sidewalk",
+          "city promenade",
+          "lively promenade"
+        ],
+        "expansion_notes": "Covers visual types and arrangements of promenades, especially in urban waterside contexts, with both general and contextualized examples."
+      },
+      {
+        "term": "lively",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a lively outdoor place",
+          "lively city waterfront",
+          "a place with lively atmosphere",
+          "lively street scene",
+          "lively promenade",
+          "energetic urban space",
+          "an active, bustling place"
+        ],
+        "expansion_notes": "Prompt variants use lively as a visual place perception, combining with scenes and settings likely to be visually discernible."
+      },
+      {
+        "term": "vibrant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a vibrant waterside place",
+          "vibrant atmosphere outdoors",
+          "a vibrant city promenade",
+          "vibrant crowd by the water",
+          "vibrant street scene",
+          "a vibrant gathering",
+          "energetic urban vibe"
+        ],
+        "expansion_notes": "Variants focus on visible vibrancy, combining with waterside/crowd imagery and other visual energetic cues."
+      },
+      {
+        "term": "pleasant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a pleasant waterfront place",
+          "pleasant outdoor atmosphere",
+          "a pleasant promenade",
+          "pleasant views by the river",
+          "pleasant place to stroll",
+          "a pleasant gathering place"
+        ],
+        "expansion_notes": "Focused on visible signs of pleasantness in place, especially as related to promenades and waterside urban environments."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-25T19:31:26.729745+00:00",
+  "parser_version": "v2"
+}

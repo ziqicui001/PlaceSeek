@@ -1,0 +1,91 @@
+{
+  "task_id": "A3",
+  "query": "a tree-lined shaded path suitable for jogging.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\A3\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "tree canopy",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "tree canopy",
+          "overhead tree canopy",
+          "shady tree canopy",
+          "trees forming a canopy",
+          "continuous canopy of trees",
+          "path under a tree canopy",
+          "green tree canopy above a path",
+          "leafy tree canopy over walkway",
+          "lush tree canopy shading path",
+          "shaded path with tree canopy"
+        ],
+        "expansion_notes": "Expanded with both simple prompts and contextual phrases that highlight visible canopy, overhead shade, and the relationship to a path."
+      },
+      {
+        "term": "shaded path",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "shaded path",
+          "a path in the shade",
+          "tree-shaded pathway",
+          "sun-dappled path",
+          "walkway in the shade",
+          "shaded jogging path",
+          "path with cool shade",
+          "shadowy urban path"
+        ],
+        "expansion_notes": "Used variants referencing shade, trees, walkways, jogging, and relevant visual affordances; all explicitly about visible shade along a path."
+      },
+      {
+        "term": "wide pavement",
+        "kind": "physical",
+        "source": "inferred_from_activity",
+        "prompts": [
+          "wide pavement",
+          "wide pathway",
+          "broad walking path",
+          "spacious sidewalk",
+          "wide jogging path",
+          "broad trail for running",
+          "generous urban pavement",
+          "expansive walking surface",
+          "roomy path suitable for jogging"
+        ],
+        "expansion_notes": "Expanded with synonyms and jogging-specific prompts, emphasizing visible width and activity affordance."
+      },
+      {
+        "term": "comfortable",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a comfortable path",
+          "comfortable jogging route",
+          "a comfortable shaded walkway",
+          "place for a comfortable run",
+          "inviting comfortable path",
+          "comfortable outdoor pathway"
+        ],
+        "expansion_notes": "Expanded with visual comfort cues, contextualizing the comfort in walking/jogging and environmental terms."
+      },
+      {
+        "term": "pleasant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "pleasant path",
+          "a pleasant shaded walkway",
+          "pleasant jogging route",
+          "pleasant and inviting path",
+          "pleasant outdoor setting",
+          "pleasant tree-lined path"
+        ],
+        "expansion_notes": "Prompt variants connect pleasantness to environmental and jogging-readiness, visually linking with shade, trees, and overall positive place mood."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-26T15:34:14.378086+00:00",
+  "parser_version": "v2"
+}

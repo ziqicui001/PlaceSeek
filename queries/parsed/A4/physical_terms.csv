@@ -1,0 +1,3 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+statue,must,explicit,object,visible statue,User explicitly requests visible statue as part of the scene.
+sculpture,must,explicit,object,sculptures,User explicitly mentions sculptures as a visible requirement.

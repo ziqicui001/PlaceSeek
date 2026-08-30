@@ -1,0 +1,3 @@
+building: Must have
+sidewalk: Must have
+traffic: The less the better

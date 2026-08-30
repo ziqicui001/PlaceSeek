@@ -1,0 +1,5 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+safe,positive,explicit,safety,safe,Directly stated requirement for safety.
+quiet,positive,explicit,quietness,quiet,Directly stated requirement for quietness.
+calm,positive,inferred_from_archetype,atmosphere,"safe, quiet, lots of greenery, reading outdoors",Rule C: Archetype is quiet green park for reading. Users seeking this setup nearly always desire a calm atmosphere.
+peaceful,positive,inferred_from_archetype,atmosphere,"safe, quiet, lots of greenery, reading outdoors",Rule C: Archetype is quiet green park for reading. A peaceful feeling is a latent but almost universal expectation.

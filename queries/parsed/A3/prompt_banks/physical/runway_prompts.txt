@@ -1,0 +1,6 @@
+running track
+jogging path
+wide footpath
+paved running lane
+wide paved walkway
+pedestrian running lane

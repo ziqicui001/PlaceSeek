@@ -1,0 +1,52 @@
+{
+  "task": {
+    "task_id": "M1",
+    "category": "mixed_tension_aware",
+    "query_id": "M1",
+    "prompt_file": "7_QueryTasks/prompt_banks/M1_safe_quiet_greenery_reading.txt",
+    "primary_query": "a safe and quiet place with greenery where people can read outdoors",
+    "physical_terms": "greenery",
+    "affective_terms": "safe; quiet",
+    "activity": "reading",
+    "expected_eval_dimensions": "overall_match; quiet_reading; safe_comfortable; greenery_level",
+    "enabled": "1",
+    "notes": "Mixed query: original PlaceSeek-style task."
+  },
+  "parsed_intent": {
+    "physical_terms": [
+      {
+        "term": "greenery",
+        "requiredness": "must",
+        "evidence_type": "vegetation",
+        "reason": "Greenery is explicitly mentioned as a requirement."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "safe",
+        "polarity": "positive",
+        "dimension": "safety",
+        "reason": "The query specifies that the place should be safe."
+      },
+      {
+        "term": "quiet",
+        "polarity": "positive",
+        "dimension": "quietness",
+        "reason": "The query specifies that the place should be quiet."
+      }
+    ],
+    "activities": [
+      "reading"
+    ],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "safe quiet place",
+      "place with greenery",
+      "read outdoors"
+    ],
+    "overall_confidence": 0.95
+  },
+  "model": "gpt-4o-2024-08-06",
+  "parsed_at": "2026-05-15T10:32:01.860563+00:00"
+}

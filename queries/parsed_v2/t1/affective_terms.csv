@@ -1,0 +1,7 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+walkable,positive,explicit,walkability,walkable street,Directly requested as a walkable street.
+vintage-style,positive,explicit,style/character,vintage-style historic buildings,Directly stated in building style.
+historic,positive,explicit,style/character,historic buildings,Directly stated in building style.
+charming,positive,inferred_from_archetype,atmosphere,walkable street surrounded by vintage-style historic buildings,"Rule C: Archetype is historic pedestrian street. Users seeking walkable historic streets desire charm and atmospheric character, even without stating it."
+beautiful,positive,inferred_from_archetype,aesthetics,walkable street surrounded by vintage-style historic buildings,Rule C: Archetype is historic pedestrian street. Aesthetic appreciation of the environment is a latent but near-universal desire in this archetype.
+pleasant,positive,inferred_from_archetype,comfort/atmosphere,walkable street surrounded by vintage-style historic buildings,"Rule C: Archetype is historic pedestrian street. A comfortable, pleasant walking experience is implied by the combination of walkability and architectural appreciation."

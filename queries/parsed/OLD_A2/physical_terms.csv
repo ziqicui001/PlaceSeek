@@ -1,0 +1,4 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+waterfront,must,explicit,spatial affordance,waterfront locations,Explicitly requests a location directly facing or adjacent to a water body.
+lake,should,explicit,object,near a lake,User specifies proximity to a lake as a context for the waterfront.
+river,should,explicit,object,near a river,User specifies proximity to a river as a context for the waterfront.

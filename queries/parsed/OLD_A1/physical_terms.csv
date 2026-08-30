@@ -1,0 +1,3 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+street,must,explicit,spatial affordance,walkable street,The query explicitly asks for a street.
+historic building,must,explicit,object,surrounded by vintage-style historic buildings,The query directly mentions historic buildings as a desired surround.

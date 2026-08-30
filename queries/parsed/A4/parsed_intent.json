@@ -1,0 +1,92 @@
+{
+  "task": {
+    "task_id": "A4",
+    "category": "affective_heavy",
+    "query_id": "A4",
+    "prompt_file": "7_QueryTasks/prompt_banks/A4.txt",
+    "primary_query": "I'm looking for a romantic public square with visible statue or sculptures.",
+    "physical_terms": "",
+    "affective_terms": "comfortable; inviting",
+    "activity": "being outdoors",
+    "expected_eval_dimensions": "overall_match; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "romantic public square",
+    "physical_terms": [
+      {
+        "term": "statue",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "visible statue",
+        "inference_chain": "User explicitly requests visible statue as part of the scene."
+      },
+      {
+        "term": "sculpture",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "sculptures",
+        "inference_chain": "User explicitly mentions sculptures as a visible requirement."
+      },
+      {
+        "term": "open pavement",
+        "requiredness": "should",
+        "source": "inferred_from_archetype",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "public square",
+        "inference_chain": "Rule C: Public squares typically have open paved space, which is physically visible and defining for this archetype."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "romantic",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "atmosphere",
+        "query_evidence": "romantic",
+        "inference_chain": "The user explicitly requests a romantic atmosphere."
+      },
+      {
+        "term": "beautiful",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "aesthetic",
+        "query_evidence": "romantic public square",
+        "inference_chain": "Rule C: Archetype is romantic public square. Romantic settings nearly always imply a desire for beauty."
+      },
+      {
+        "term": "inviting",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "ambience",
+        "query_evidence": "romantic public square",
+        "inference_chain": "Rule C: Archetype is romantic public square. An inviting, welcoming ambience is a common latent desire in such settings."
+      },
+      {
+        "term": "pleasant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "comfort",
+        "query_evidence": "romantic public square",
+        "inference_chain": "Rule C: Archetype is romantic public square. Pleasantness is latently implied when seeking romantic outdoor environments."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "romantic public square",
+      "statue",
+      "sculpture",
+      "open pavement",
+      "romantic atmosphere"
+    ],
+    "overall_confidence": 0.95
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-28T14:30:23.065367+00:00",
+  "parser_version": "v2"
+}

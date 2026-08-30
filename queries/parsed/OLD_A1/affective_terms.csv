@@ -1,0 +1,4 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+walkable,positive,explicit,walkability,walkable street,The user explicitly wants the street to be easy to walk along.
+vintage-style,positive,explicit,style/character,vintage-style historic buildings,The query specifies vintage-style as a desired aesthetic for the buildings.
+historic,positive,explicit,style/character,historic buildings,The buildings should have a historic look/feel.

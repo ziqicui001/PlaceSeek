@@ -1,0 +1,118 @@
+# PlaceSeek — fixed pipeline parameters
+#
+# Every constant the paper refers to as "fixed through pilot inspection" is
+# collected here. Values were read back from the scripts that produced the
+# reported results; the `source` key on each block names that script so any
+# number can be traced without re-running the pipeline.
+#
+# No value in this file was tuned against the ten evaluation queries.
+
+intent_parsing:
+  source: src/intent/parse_queries_v2.py
+  prompt: prompts/intent_parser.md
+  rule_types: [must-have, more-better, less-better, not-exist]
+  requiredness_levels: [must, optional, forbidden]
+
+semantic_grounding:
+
+  coarse_filter:
+    source: src/sgm/coarse_clip/run_clip_prompt.py
+    encoder: openclip_vit_l14          # see configs/models.yaml
+    # Each physical term carries a prompt bank of short visual paraphrases.
+    # A view scores as the mean of its two highest prompt-image cosines,
+    # which keeps a single unlucky wording from dominating.
+    prompt_aggregation: mean_of_top2
+    # The retention threshold is the 99th percentile of a random baseline
+    # sample, i.e. the top 1% of the score distribution.
+    baseline_sample_size: 3000
+    baseline_quantile: 0.99
+    batch_size: 65536
+
+  object_grounding:
+    source: src/sgm/grounding_dino/M5_DINO_on_views.py
+    box_threshold: 0.35
+    text_threshold: 0.25
+
+  mllm_verification:
+    source: src/sgm/mllm_verify/verify_qwen.py
+    prompt: prompts/qwen3vl_verification.txt
+    max_new_tokens: 180
+    sampling: greedy                   # do_sample=False, temperature unset
+    # Cropped detections are labelled by the MLLM; the label is the primary
+    # verification signal, its confidence only scales it.
+    label_scores:
+      yes: 1.0
+      uncertain: 0.5
+      no: 0.0
+      missing: 0.0
+
+  presence_score:
+    source: src/rerank/Rerank_Semantic/rerank_physical_rules.py
+    # Detector-only evidence d_w(v).
+    detector_weights:
+      max_box_confidence: 0.45         # alpha_1
+      normalized_box_count: 0.25       # alpha_2
+      normalized_box_area: 0.30        # alpha_3
+    # n_hat = log(1 + n_box) / log(1 + box_count_saturation)
+    box_count_saturation: 5
+    # a_hat = min(a_box / box_area_saturation, 1)
+    box_area_saturation: 0.25
+    # p_w(v) = eta * q_w(v) + (1 - eta) * d_w(v)
+    mllm_weight: 0.65                  # eta
+    detector_weight: 0.35              # 1 - eta
+
+  hard_gate:
+    # A must-have term passes only on an explicit positive MLLM label; the
+    # fused score alone is never enough to satisfy a requirement.
+    must_have_requires_label: yes
+    # A forbidden term is violated by a positive label OR by fused evidence
+    # above this threshold.
+    not_exist_violation_threshold: 0.45
+    drop_failing_candidates: true
+
+  physical_rule_score:
+    # Weights are renormalized over the components a given query activates,
+    # so queries without, say, a not-exist term are not penalised.
+    weights:
+      must_have: 0.45                  # min over must-have terms
+      more_better: 0.20                # mean over more-better terms
+      less_better_clean: 0.20          # 1 - mean over less-better terms
+      not_exist_clean: 0.20            # 1 - max over forbidden terms
+      clip_normalized: 0.10
+    renormalize_over_active_components: true
+
+affective_alignment:
+  source: src/aam/affective_query.py
+  encoder: openclip_vit_l14_pp2_lora   # see configs/lora_pp2.yaml
+  pp2_axes: [safer, livelier, more_beautiful, wealthier, more_depressing, more_boring]
+  # Each affective term contributes both a projection onto the six PP2 axes
+  # and a direct prompt-bank similarity under the adapted encoder; the two are
+  # combined per term, then averaged across terms.
+  term_signals: [pp2_axis_projection, direct_prompt_similarity]
+  multi_term_aggregation: mean
+
+final_ranking:
+  source: src/rerank/Rerank_Affective/rerank_physical_affective.py
+  # Applied only to views that already passed the hard physical gate.
+  weights:
+    physical: 0.65                     # omega_phys
+    affective: 0.25                    # omega_aff
+    clip: 0.10                         # omega_clip
+  # Affective and CLIP scores are min-max normalized over the verified set.
+  normalization: minmax_over_verified_set
+  missing_affective_value: 0.0
+  tie_break:
+    - {key: must_have_pass_count, order: desc}
+    - {key: not_exist_violation_count, order: asc}
+    - {key: physical_affective_score, order: desc}
+    - {key: affective_score_raw, order: desc}
+    - {key: clip_score_normalized, order: desc}
+
+dataset:
+  city: Milan, Italy
+  provider: Google Street View
+  sampling_interval_m: 100
+  views_per_location: 4
+  locations: 31956
+  images: 127824
+  index: data/svi_index.csv            # panoid + coordinates only, no imagery

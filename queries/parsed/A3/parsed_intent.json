@@ -1,0 +1,76 @@
+{
+  "task": {
+    "task_id": "A3",
+    "category": "affective_heavy",
+    "query_id": "A3",
+    "prompt_file": "7_QueryTasks/prompt_banks/A3.txt",
+    "primary_query": "a tree-lined shaded path suitable for jogging.",
+    "physical_terms": "",
+    "affective_terms": "safe-looking; restful",
+    "activity": "resting",
+    "expected_eval_dimensions": "overall_match; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "shaded jogging path",
+    "physical_terms": [
+      {
+        "term": "tree canopy",
+        "requiredness": "must",
+        "source": "inferred_from_concept",
+        "evidence_type": "vegetation",
+        "query_evidence": "tree-lined shaded path",
+        "inference_chain": "Rule B: 'tree-lined shaded path' implies overhead trees providing shade, visible as a continuous tree canopy above the path."
+      },
+      {
+        "term": "shaded path",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "shaded path",
+        "inference_chain": "Explicit: user directly requests a shaded path, which is a clearly visible spatial affordance."
+      },
+      {
+        "term": "wide pavement",
+        "requiredness": "should",
+        "source": "inferred_from_activity",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "suitable for jogging",
+        "inference_chain": "Rule A: Jogging requires a sufficiently wide, unobstructed pavement or pathway to allow for running without obstacles."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "comfortable",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "comfort",
+        "query_evidence": "tree-lined shaded path suitable for jogging",
+        "inference_chain": "Rule C: Archetype is shaded jogging path. Runners typically seek physical comfort from shade and a pleasant running surface."
+      },
+      {
+        "term": "pleasant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "pleasantness",
+        "query_evidence": "tree-lined shaded path suitable for jogging",
+        "inference_chain": "Rule C: Archetype is shaded jogging path. Tree-lined, shaded paths are chosen for their overall pleasant, enjoyable atmosphere."
+      }
+    ],
+    "activities": [
+      "jogging"
+    ],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "tree canopy",
+      "shaded running path",
+      "wide jogging-friendly pavement"
+    ],
+    "overall_confidence": 0.97
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-26T15:34:14.378086+00:00",
+  "parser_version": "v2"
+}

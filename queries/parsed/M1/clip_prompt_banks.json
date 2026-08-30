@@ -1,0 +1,75 @@
+{
+  "task_id": "M1",
+  "query": "a safe and quiet place with greenery where people can read outdoors",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed\\M1\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "bench",
+        "kind": "physical",
+        "source": "inferred_from_activity",
+        "prompts": [
+          "a bench",
+          "an outdoor bench",
+          "park bench",
+          "a public bench",
+          "a bench in the park",
+          "street bench",
+          "wooden bench",
+          "a bench for sitting",
+          "bench seating outdoors",
+          "a bench in greenery"
+        ],
+        "expansion_notes": "Variants use common visual contexts for benches in outdoor/readable settings, focusing on the likely visual types implied by outdoor reading."
+      },
+      {
+        "term": "greenery",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "greenery",
+          "urban greenery",
+          "a place with greenery",
+          "trees and plants",
+          "lush greenery",
+          "vegetation outdoors",
+          "green plants in the city",
+          "a green outdoor space",
+          "garden greenery",
+          "green space with plants"
+        ],
+        "expansion_notes": "Variants focus on visible plant life and common urban/natural green areas."
+      },
+      {
+        "term": "safe",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a safe outdoor place",
+          "a place that feels safe",
+          "safe urban space",
+          "a safe and comfortable place",
+          "a place where people feel safe"
+        ],
+        "expansion_notes": "Prompts use affective perceptions of safety in public outdoor environments, emphasizing the experience of safety."
+      },
+      {
+        "term": "quiet",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a quiet outdoor place",
+          "a calm and quiet space",
+          "a peaceful and quiet environment",
+          "a place away from noise",
+          "quiet urban setting",
+          "a place to relax quietly",
+          "a quiet place for reading"
+        ],
+        "expansion_notes": "Variants use affective language around quietness and its relevance to pleasant outdoor environments, referencing reading and relaxation."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-15T13:06:18.716437+00:00"
+}

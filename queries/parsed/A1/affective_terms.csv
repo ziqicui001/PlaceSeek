@@ -1,0 +1,3 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+walkable,positive,explicit,walkability,walkable street,Directly requested as a walkable street.
+vintage-style,positive,explicit,style/character,vintage-style historic buildings,Directly stated in building style.

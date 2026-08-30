@@ -1,0 +1,5 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+wealthy,positive,explicit,affluence,wealthy,Directly stated quality requirement of affluence.
+safe,positive,explicit,safety,safe,Directly stated quality requirement for personal security.
+clean,positive,inferred_from_archetype,cleanliness,,Rule C: Archetype is upscale safe street. Wealthy and safe streets strongly imply cleanliness as a latent affective/perceptual desire.
+orderly,positive,inferred_from_archetype,orderliness,,"Rule C: Archetype is upscale safe street. A desire for an orderly, well-organized appearance is implied by the combination of affluence and safety."

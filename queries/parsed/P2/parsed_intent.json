@@ -1,0 +1,65 @@
+{
+  "task": {
+    "task_id": "P2",
+    "category": "physical_heavy",
+    "query_id": "P2",
+    "prompt_file": "7_QueryTasks/prompt_banks/P2.txt",
+    "primary_query": "I'm looking for a tree-lined street with tram tracks running down the middle.",
+    "physical_terms": "public seating; bench; shade",
+    "affective_terms": "",
+    "activity": "sitting",
+    "expected_eval_dimensions": "overall_match; physical_evidence; shade_level",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "tree-lined avenue with tram tracks",
+    "physical_terms": [
+      {
+        "term": "tree-lined street",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "vegetation",
+        "query_evidence": "tree-lined street",
+        "inference_chain": "Direct query for a street visibly lined with trees along its sides."
+      },
+      {
+        "term": "tram track",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "tram tracks running down the middle",
+        "inference_chain": "User explicitly requests visible tram tracks along the street center."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "charming",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "tree-lined street with tram tracks",
+        "inference_chain": "Rule C: Archetype is a tree-lined avenue with classic transit; this strongly implies a charming street atmosphere."
+      },
+      {
+        "term": "pleasant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "ambience",
+        "query_evidence": "tree-lined street with tram tracks",
+        "inference_chain": "Rule C: The greenery and traditional urban feature (tram) suggest a comfortable, pleasant walking or city experience."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "tree-lined street",
+      "tram tracks"
+    ],
+    "overall_confidence": 0.98
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-28T14:31:47.378107+00:00",
+  "parser_version": "v2"
+}

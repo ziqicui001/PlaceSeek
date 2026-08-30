@@ -1,0 +1,8 @@
+method,variant,mean_match@5,mean_match@10,mean_match@20,precision@5,precision@10,precision@20,ndcg@5,ndcg@10,ndcg@20
+CLIP,baseline,2.43,2.49,2.47,46.0,51.0,50.5,0.650,0.668,0.695
+FT-CLIP,baseline,2.75,2.81,2.61,62.0,64.0,56.0,0.774,0.743,0.736
+SigLIP,baseline,2.92,2.78,2.79,72.0,65.0,66.0,0.825,0.825,0.816
+VQA (Qwen3),baseline,2.93,2.81,2.71,74.0,66.0,61.5,0.884,0.867,0.830
+PlaceSeek w/o SGM,ablation,,,,38.0,43.0,46.5,0.466,0.507,0.591
+PlaceSeek w/o AAM,ablation,,,,88.0,83.0,74.5,0.914,0.906,0.894
+PlaceSeek (full),full,3.39,3.36,3.37,88.0,89.0,89.5,0.920,0.917,0.910

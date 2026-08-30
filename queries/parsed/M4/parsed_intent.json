@@ -1,0 +1,95 @@
+{
+  "task": {
+    "task_id": "M4",
+    "category": "mixed_tension_aware",
+    "query_id": "M4",
+    "prompt_file": "7_QueryTasks/prompt_banks/M4.txt",
+    "primary_query": "a relaxing and comfortable public square.",
+    "physical_terms": "greenery",
+    "affective_terms": "open; not enclosed",
+    "activity": "being outdoors",
+    "expected_eval_dimensions": "overall_match; greenery_level; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "relaxing public square",
+    "physical_terms": [
+      {
+        "term": "public square",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "public square",
+        "inference_chain": "Directly mentioned in the query as the desired setting; interpreted as a visible open plaza or square."
+      },
+      {
+        "term": "bench",
+        "requiredness": "should",
+        "source": "inferred_from_archetype",
+        "evidence_type": "object",
+        "query_evidence": "relaxing public square",
+        "inference_chain": "Rule C: Public squares where people relax usually provide benches or seating."
+      },
+      {
+        "term": "greenery",
+        "requiredness": "optional",
+        "source": "inferred_from_archetype",
+        "evidence_type": "vegetation",
+        "query_evidence": "relaxing public square",
+        "inference_chain": "Rule C: Relaxing public squares often feature some greenery or trees for comfort, though not always."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "relaxing",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "atmosphere",
+        "query_evidence": "relaxing",
+        "inference_chain": "Explicitly described as relaxing."
+      },
+      {
+        "term": "comfortable",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "comfort",
+        "query_evidence": "comfortable",
+        "inference_chain": "Explicitly mentioned as comfortable."
+      },
+      {
+        "term": "inviting",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "relaxing and comfortable public square",
+        "inference_chain": "Rule C: A relaxing, comfortable public square archetype typically implies an inviting atmosphere."
+      },
+      {
+        "term": "pleasant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "relaxing and comfortable public square",
+        "inference_chain": "Rule C: People seeking a relaxing public square desire a pleasant overall experience."
+      }
+    ],
+    "activities": [
+      "relaxing",
+      "sitting"
+    ],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "public square",
+      "relaxing square",
+      "comfortable plaza",
+      "bench in square",
+      "greenery in plaza"
+    ],
+    "overall_confidence": 0.95
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-06-02T07:53:07.480854+00:00",
+  "parser_version": "v2"
+}

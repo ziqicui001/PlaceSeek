@@ -1,0 +1,30 @@
+# Data license
+
+The data files in this repository are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0).
+
+    https://creativecommons.org/licenses/by/4.0/
+
+This covers:
+
+- `queries/` — the ten evaluation queries and their parsed intent structures
+- `eval/` — anonymous human relevance ratings and element-level annotations
+- `results/` — retrieval rankings and evaluation metrics
+- `data/svi_index.csv` — panorama identifiers and coordinates
+
+To attribute, cite the paper listed in `CITATION.cff`.
+
+## What is not covered
+
+**Street-view imagery.** No Google Street View image is included in or
+distributed through this repository. Redistribution is not permitted under the
+Google Maps Platform Terms of Service. `data/svi_index.csv` lists panorama
+identifiers and coordinates so that imagery can be retrieved directly from the
+provider under your own terms; see `data/README.md`.
+
+**Place Pulse 2.0.** The perceptual supervision used to train the affective
+encoder is a third-party dataset released by Dubey et al. (ECCV 2016) and is
+not redistributed here. Obtain it from the original source.
+
+**Model weights.** Pretrained OpenCLIP, SigLIP, GroundingDINO and Qwen3-VL
+weights remain under the licenses of their respective publishers.

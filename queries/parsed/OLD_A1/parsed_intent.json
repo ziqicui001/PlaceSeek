@@ -1,0 +1,75 @@
+{
+  "task": {
+    "task_id": "A1",
+    "category": "affective_heavy",
+    "query_id": "A1",
+    "prompt_file": "7_QueryTasks/prompt_banks/A1.txt",
+    "primary_query": "I want to find a walkable street surrounded by vintage-style historic buildings.",
+    "physical_terms": "",
+    "affective_terms": "peaceful; relaxing",
+    "activity": "relaxing",
+    "expected_eval_dimensions": "overall_match; quiet_reading; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "physical_terms": [
+      {
+        "term": "street",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "walkable street",
+        "inference_chain": "The query explicitly asks for a street."
+      },
+      {
+        "term": "historic building",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "surrounded by vintage-style historic buildings",
+        "inference_chain": "The query directly mentions historic buildings as a desired surround."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "walkable",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "walkability",
+        "query_evidence": "walkable street",
+        "inference_chain": "The user explicitly wants the street to be easy to walk along."
+      },
+      {
+        "term": "vintage-style",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "style/character",
+        "query_evidence": "vintage-style historic buildings",
+        "inference_chain": "The query specifies vintage-style as a desired aesthetic for the buildings."
+      },
+      {
+        "term": "historic",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "style/character",
+        "query_evidence": "historic buildings",
+        "inference_chain": "The buildings should have a historic look/feel."
+      }
+    ],
+    "activities": [
+      "walking"
+    ],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "walkable street",
+      "historic building",
+      "vintage-style",
+      "vintage-style historic buildings"
+    ],
+    "overall_confidence": 0.98
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-21T10:44:33.198604+00:00"
+}

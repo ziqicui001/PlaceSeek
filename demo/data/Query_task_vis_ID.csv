@@ -1,0 +1,11 @@
+Vis_ID,Query_ID,Category,Query
+AO1,A1,Activity-oriented,I want to find a walkable street surrounded by vintage-style historic buildings.
+AO2,A2,Activity-oriented,a safe and quiet place with greenery where people can read outdoors
+AO3,A3,Activity-oriented,a tree-lined shaded path suitable for jogging
+MI1,A4,Mixed-intent,I'm looking for a romantic public square with visible statue or sculptures.
+MI2,A5,Mixed-intent,I'm looking for a lively waterside place in the city.
+MI3,M2,Mixed-intent,I want to find a modern-looking urban place with tall buildings around me.
+OO1,M3,Object-oriented,a well-maintained street with artistic murals or graffiti.
+OO2,P2,Object-oriented,I'm looking for a tree-lined street with tram tracks running down the middle.
+PO1,M4,Perception-oriented,a relaxing and comfortable public square
+PO2,P4,Perception-oriented,a wealthy and safe street.

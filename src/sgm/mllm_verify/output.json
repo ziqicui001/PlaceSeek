@@ -1,0 +1,21 @@
+{
+    "type": "object",
+    "properties": {
+      "is_bench": {
+        "type": "string",
+        "enum": ["yes", "no", "uncertain"],
+        "description": "Whether the cropped region truly contains a real bench or public seat."
+      },
+      "confidence": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "description": "Model confidence in its judgment."
+      },
+      "reason": {
+        "type": "string",
+        "description": "A brief reason, ideally within 5-20 words."
+      }
+    },
+    "required": ["is_bench", "confidence", "reason"]
+  }

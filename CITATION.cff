@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "PlaceSeek: Human-Centered Geospatial Retrieval of Urban Outdoor Places via Semantic Grounding and Affective Alignment"
+abstract: >-
+  PlaceSeek maps natural-language queries to geolocated street-view imagery by
+  decomposing a query into physical and affective sub-intents. A Semantic
+  Grounding Module verifies whether candidate images contain the physical
+  evidence an intended activity requires, and an Affective Alignment Module
+  re-ranks physically valid candidates using a LoRA-adapted vision-language
+  model trained on human urban perception judgments.
+type: software
+license: MIT
+authors:
+  - family-names: Cui
+    given-names: Ziqi
+    affiliation: University of British Columbia
+    email: ziqicui@student.ubc.ca
+  - family-names: Lou
+    given-names: Shangyu
+    affiliation: University of California, Santa Barbara & San Diego State University
+    email: shangyulou@ucsb.edu
+keywords:
+  - semantic geospatial retrieval
+  - multimodal large language models
+  - human-centered geoAI
+  - street-view imagery
+  - urban perception
+preferred-citation:
+  type: conference-paper
+  title: "PlaceSeek: Human-Centered Geospatial Retrieval of Urban Outdoor Places via Semantic Grounding and Affective Alignment"
+  authors:
+    - family-names: Cui
+      given-names: Ziqi
+    - family-names: Lou
+      given-names: Shangyu
+  collection-title: "Proceedings of the 34th ACM International Conference on Advances in Geographic Information Systems (SIGSPATIAL '26)"
+  conference:
+    name: "SIGSPATIAL '26"
+    city: Riverside
+    region: CA
+    country: US
+    date-start: "2026-11-03"
+    date-end: "2026-11-06"
+  publisher:
+    name: Association for Computing Machinery
+  year: 2026
+  doi: 10.1145/3841645.3843054
+  isbn: "979-8-4007-2950-8"
+identifiers:
+  - type: doi
+    value: 10.1145/3841645.3843054
+    description: Conference paper
+  - type: other
+    value: "arXiv:2608.24133"
+    description: Extended version

@@ -1,0 +1,103 @@
+{
+  "task_id": "A2",
+  "query": "a safe, quiet place with lots of greenery where people can read outdoors.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\A2\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "greenery",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "a place with lots of greenery",
+          "greenery",
+          "lush urban greenery",
+          "trees and plants",
+          "a leafy park",
+          "vegetation along the path",
+          "green plants and trees",
+          "abundant greenery in a public space",
+          "green trees and bushes",
+          "urban space filled with greenery"
+        ],
+        "expansion_notes": "Expanded by referencing both the generic term and its appearance in parks and urban settings; included variants referring to lushness and abundance."
+      },
+      {
+        "term": "bench",
+        "kind": "physical",
+        "source": "inferred_from_activity",
+        "prompts": [
+          "a bench",
+          "public bench",
+          "reading bench",
+          "bench in a park",
+          "bench under trees",
+          "wooden bench with greenery",
+          "bench for sitting outdoors",
+          "street-view bench",
+          "public seating bench",
+          "a bench surrounded by plants"
+        ],
+        "expansion_notes": "Prompts emphasize both generic benches and benches in green or park settings, as well as affordance for reading and sitting outdoors."
+      },
+      {
+        "term": "safe",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a safe public place",
+          "safe outdoor environment",
+          "a place that feels safe",
+          "safe and welcoming atmosphere",
+          "a secure park",
+          "outdoor area that feels safe"
+        ],
+        "expansion_notes": "Prompts contextualize safety as visible cue or perception in a place, especially in outdoor or park settings."
+      },
+      {
+        "term": "quiet",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a quiet outdoor place",
+          "a quiet park setting",
+          "a calm and quiet public space",
+          "a place away from noise",
+          "peacefully quiet environment",
+          "quiet spot for reading"
+        ],
+        "expansion_notes": "Expanded using both simple and context-rich phrases about quietness and suitability for reading."
+      },
+      {
+        "term": "calm",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a calm park",
+          "calm outdoor atmosphere",
+          "a place with a calm feeling",
+          "calm and relaxing public space",
+          "calm setting for reading",
+          "an area with a calming vibe"
+        ],
+        "expansion_notes": "Prompts relate to the calm feeling of the place, using both atmosphere and reading context."
+      },
+      {
+        "term": "peaceful",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a peaceful park",
+          "peaceful outdoor environment",
+          "a peaceful public place",
+          "peaceful and green setting",
+          "peaceful area for sitting outdoors"
+        ],
+        "expansion_notes": "Prompt variants tie peacefulness to the green and outdoor park context, focusing on perceivable peace and suitability for relaxation."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-06-01T09:14:30.411214+00:00",
+  "parser_version": "v2"
+}

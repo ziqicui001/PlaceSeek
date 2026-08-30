@@ -1,0 +1,156 @@
+{
+  "task_id": "t1",
+  "query": "I want to find a walkable street surrounded by vintage-style historic buildings.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\t1\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "sidewalk",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "a sidewalk",
+          "pedestrian sidewalk",
+          "wide sidewalk",
+          "sidewalk along the street",
+          "walkable sidewalk",
+          "street with sidewalk",
+          "sidewalk for walking",
+          "tree-lined sidewalk",
+          "historic street with sidewalk"
+        ],
+        "expansion_notes": "Expands to visible paved walkways for pedestrians, focusing on walkability and context with historic streets."
+      },
+      {
+        "term": "low traffic",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "a street with low traffic",
+          "quiet street with few cars",
+          "pedestrian-friendly street",
+          "almost empty street",
+          "street closed to cars",
+          "street with no vehicles",
+          "peaceful street with little traffic"
+        ],
+        "expansion_notes": "Focuses on visual indicators of pedestrian-priority and minimal vehicular presence, highlighting walkability."
+      },
+      {
+        "term": "heritage building facade",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "heritage building facade",
+          "historic building front",
+          "vintage building facade",
+          "old masonry building",
+          "street with historic facades",
+          "row of heritage buildings",
+          "stone-built facade",
+          "ornate historic building exterior",
+          "period architecture facade"
+        ],
+        "expansion_notes": "Uses synonyms and contextually descriptive phrases to identify visually distinct historic and heritage building exteriors."
+      },
+      {
+        "term": "ornate architectural detail",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "ornate architectural details",
+          "decorative stonework",
+          "corbelled windows",
+          "arched windows and doors",
+          "carved building details",
+          "intricate facade details",
+          "elaborate window decorations",
+          "period cornices and moldings"
+        ],
+        "expansion_notes": "Highlights visually decorative features on historic architecture, using phrases identifying embellishments."
+      },
+      {
+        "term": "walkable",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "walkable street",
+          "easy to walk street",
+          "street for pedestrians",
+          "good for walking",
+          "a pleasant walkable place",
+          "comfortable walking environment"
+        ],
+        "expansion_notes": "Focuses on environmental perception emphasizing pedestrian comfort and accessibility."
+      },
+      {
+        "term": "vintage-style",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "vintage-style street",
+          "vintage architecture",
+          "vintage-inspired buildings",
+          "old-fashioned street",
+          "retro building style"
+        ],
+        "expansion_notes": "Places 'vintage-style' in architectural and streetscape context to clarify its visual character."
+      },
+      {
+        "term": "historic",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "historic street",
+          "historic atmosphere",
+          "place with history",
+          "old historic buildings",
+          "historic urban setting"
+        ],
+        "expansion_notes": "Uses phrases evoking visible historical age and character in streets/buildings."
+      },
+      {
+        "term": "charming",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a charming street",
+          "charming urban area",
+          "a charming old town",
+          "street with charming details",
+          "place with charm and character"
+        ],
+        "expansion_notes": "Emphasizes perception of atmospheric charm, as typically visually represented in old, well-kept environments."
+      },
+      {
+        "term": "beautiful",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "beautiful street",
+          "beautiful architecture",
+          "visually appealing street",
+          "aesthetically pleasing environment",
+          "street with beautiful buildings"
+        ],
+        "expansion_notes": "Focuses on aesthetic visual impression as requested in the archetype."
+      },
+      {
+        "term": "pleasant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "pleasant street atmosphere",
+          "pleasant urban space",
+          "a comfortable street to walk",
+          "pleasant historic environment",
+          "a pleasant place for a stroll"
+        ],
+        "expansion_notes": "Encodes positive atmosphere and comfort for a walkable historic street."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-21T14:44:40.112434+00:00",
+  "parser_version": "v2"
+}

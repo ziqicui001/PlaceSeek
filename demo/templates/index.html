@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlaceSeek · Map Viewer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ──────────────────────────────────────────────── -->
+  <aside id="sidebar">
+
+    <div id="sidebar-header">
+      <div class="app-title">PlaceSeek</div>
+      <div class="app-subtitle">Map Viewer</div>
+    </div>
+
+    <!-- Query selector -->
+    <div class="section">
+      <span class="section-label">Query</span>
+      <select id="query-select"></select>
+      <div id="query-meta"></div>
+    </div>
+
+    <!-- Top-K filter -->
+    <div class="section">
+      <span class="section-label">Show Top-K per method</span>
+      <select id="topk-select">
+        <option value="5">Top 5</option>
+        <option value="10">Top 10</option>
+        <option value="20" selected>Top 20</option>
+      </select>
+    </div>
+
+    <!-- Method toggles -->
+    <div class="section">
+      <div class="section-label-row">
+        <span class="section-label">Methods</span>
+        <button class="link-btn" id="btn-select-all">all</button>
+        <span class="sep">/</span>
+        <button class="link-btn" id="btn-select-none">none</button>
+      </div>
+      <div id="method-toggles"></div>
+    </div>
+
+    <!-- Map theme -->
+    <div class="section">
+      <span class="section-label">Basemap</span>
+      <div class="theme-toggle">
+        <button id="btn-light" class="theme-btn active">☀ Light</button>
+        <button id="btn-dark"  class="theme-btn">🌙 Dark</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="section" id="stats-section">
+      <span class="section-label">Stats</span>
+      <div id="stats"></div>
+    </div>
+
+    <!-- Legend -->
+    <div class="section">
+      <span class="section-label">Legend</span>
+
+      <div class="legend-block">
+        <div class="legend-subtitle">Color hue = method &nbsp;·&nbsp; depth = GT score</div>
+        <div class="legend-method-rows" id="legend-method-rows">
+          <!-- populated by JS -->
+        </div>
+        <div class="legend-gray-row">
+          <span class="legend-bad-icon">✕</span>
+          <span class="legend-gray-label">Circle ✕ = GT Overall ≤ 2</span>
+        </div>
+      </div>
+
+      <div class="legend-block" style="margin-top:10px">
+        <div class="legend-subtitle">Size → Rank within method</div>
+        <div class="legend-circles">
+          <div class="legend-circle" style="width:22px;height:22px"></div>
+          <div class="legend-circle" style="width:14px;height:14px"></div>
+          <div class="legend-circle" style="width:8px;height:8px"></div>
+        </div>
+        <div class="legend-labels">
+          <span>#1</span><span>#K/2</span><span>#K</span>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── Map ──────────────────────────────────────────────────── -->
+  <div id="map"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/static/js/map.js"></script>
+</body>
+</html>

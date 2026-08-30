@@ -1,0 +1,89 @@
+{
+  "task_id": "A1",
+  "query": "I want to find a walkable street surrounded by vintage-style historic buildings.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed\\A1\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "street",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "a street",
+          "streetscape",
+          "urban street",
+          "city street",
+          "a long street",
+          "pedestrian street",
+          "neighborhood street",
+          "tree-lined street",
+          "street with sidewalks",
+          "view down a street"
+        ],
+        "expansion_notes": "Expanded to cover visual concepts of streets in urban contexts, referencing pedestrian environments and typical streetscape views."
+      },
+      {
+        "term": "historic building",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "historic building",
+          "historic buildings",
+          "old building facade",
+          "vintage building",
+          "heritage building",
+          "ornate historic architecture",
+          "restored historic building",
+          "row of historic buildings",
+          "brick historic building",
+          "classic architecture"
+        ],
+        "expansion_notes": "Expanded with synonyms and common visual phrases for historic and vintage-style buildings as seen in city streetscapes."
+      },
+      {
+        "term": "walkable",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "walkable street",
+          "walkable neighborhood",
+          "street good for walking",
+          "pedestrian-friendly street",
+          "inviting for walking",
+          "safe for walking",
+          "comfortable to walk along"
+        ],
+        "expansion_notes": "Focused on walkability as a place-perception dimension, referring to pedestrian-friendly environments."
+      },
+      {
+        "term": "vintage-style",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "vintage-style buildings",
+          "vintage architecture",
+          "vintage look",
+          "buildings with vintage charm",
+          "vintage street vibe",
+          "vintage aesthetic"
+        ],
+        "expansion_notes": "Anchored to the aesthetics of vintage style, emphasizing building appearance and street atmosphere."
+      },
+      {
+        "term": "historic",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "historic atmosphere",
+          "place with a historic feel",
+          "historic character",
+          "historic street ambiance",
+          "sense of history"
+        ],
+        "expansion_notes": "Expands on the affective feel of historic environments, emphasizing atmosphere and perceptual qualities."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-21T10:44:33.198604+00:00"
+}

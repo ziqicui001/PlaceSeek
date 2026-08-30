@@ -1,0 +1,3 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+public square,must,explicit,spatial affordance,public square,Directly mentioned in the query as the desired setting; interpreted as a visible open plaza or square.
+bench,should,inferred_from_archetype,object,relaxing public square,Rule C: Public squares where people relax usually provide benches or seating.

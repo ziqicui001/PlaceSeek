@@ -1,0 +1,131 @@
+M3-Qwen Reranking: Paper Notes
+================================
+
+Purpose
+-------
+The M3-Qwen baseline should not be evaluated only with the original CLIP rank,
+because M3 uses Qwen3-VL to judge each CLIP-retrieved candidate against the full
+user query. Therefore, the baseline should include a Qwen-based reranking stage:
+
+1. CLIP retrieves candidate street-view images for the original full query.
+2. Qwen3-VL judges each candidate image using the same full query.
+3. Candidates are reranked using Qwen3 judgment fields.
+
+This gives a clearer baseline:
+
+- M3-CLIP: original CLIP candidate order.
+- M3-QwenRerank: same candidate pool, reranked by Qwen3 judgments.
+
+
+Recommended Main-Text Description
+---------------------------------
+For the M3-Qwen baseline, we rerank the CLIP-retrieved candidates using Qwen3-VL
+judgment fields. We apply a lexicographic ranking rule rather than a weighted sum
+to avoid introducing tuned hyperparameters. Candidates are ordered by semantic
+match first, followed by Qwen rankworthiness, joint query satisfaction, physical
+match, affective match, overall score, certainty, contradiction, and finally the
+original CLIP retrieval score as a tie breaker.
+
+This rule prioritizes Qwen's binary semantic validity before continuous
+preference scores, preventing high sub-scores from promoting candidates that
+Qwen judges as non-matches. It also avoids tuning query-specific weights.
+
+
+Formula
+-------
+For each candidate image x, define the ranking key:
+
+K(x) = (m(x), r(x), c(x), p(x), a(x), o(x), u(x), -d(x), s_clip(x))
+
+Candidates are sorted in descending lexicographic order of K(x).
+
+Definitions:
+
+- m(x): Qwen match label.
+- r(x): Qwen rankworthiness score.
+- c(x): Qwen combination match score.
+- p(x): Qwen physical match score.
+- a(x): Qwen affective match score.
+- o(x): Qwen overall score.
+- u(x): Qwen certainty score.
+- d(x): Qwen contradiction score.
+- s_clip(x): original CLIP retrieval score.
+
+The contradiction term is negated because lower contradiction is better.
+
+
+Implementation Mapping
+----------------------
+The current implementation in `rerank_m3_qwen.py` uses:
+
+- m(x): `qwen_match_label`
+- r(x): `qwen_rankworthiness_score`
+- c(x): `qwen_combination_match_score`
+- p(x): `qwen_physical_match_score`
+- a(x): `qwen_affective_match_score`
+- o(x): `qwen_overall_score`
+- u(x): `qwen_certainty_score`
+- d(x): `qwen_contradiction_score`
+- s_clip(x): `score_bank_top2mean`
+
+The script preserves the original CLIP rank as `m3_clip_rank`, writes the new
+Qwen-based rank as `m3_qwen_rank`, and sets `final_rank = m3_qwen_rank`.
+
+
+Appendix Pseudocode
+-------------------
+Algorithm: M3-Qwen Reranking
+
+Input:
+  CLIP candidate set C with Qwen3 judgment fields
+
+For each candidate x in C:
+  key(x) = (
+    qwen_match_label(x),
+    qwen_rankworthiness_score(x),
+    qwen_combination_match_score(x),
+    qwen_physical_match_score(x),
+    qwen_affective_match_score(x),
+    qwen_overall_score(x),
+    qwen_certainty_score(x),
+    -qwen_contradiction_score(x),
+    clip_score(x)
+  )
+
+Return:
+  Candidates sorted by key(x) in descending lexicographic order.
+
+
+Where To Put This In The Paper
+------------------------------
+Recommended structure for ACM-style papers:
+
+1. Main Method or Baselines section:
+   Include the short description and the ranking key formula.
+
+2. Experimental Setup section:
+   State that M3-Qwen uses the same CLIP candidate pool as M3-CLIP, but applies
+   Qwen3 judgment-based reranking.
+
+3. Appendix:
+   Include the full pseudocode and field definitions.
+
+
+Suggested Wording For Baseline Fairness
+---------------------------------------
+M3-QwenRerank uses the same initial CLIP candidate pool as M3-CLIP. The only
+difference is that Qwen3-VL judgment fields are used to rerank candidates. This
+isolates the effect of Qwen3-based visual-language judgment from the effect of
+candidate generation.
+
+
+Why Not Weighted Sum?
+---------------------
+A weighted score such as
+
+  alpha * rankworthiness + beta * combination + gamma * affective - delta * contradiction
+
+requires manually chosen weights and may allow high continuous sub-scores to
+override a negative semantic match label. The lexicographic rule is more
+transparent and better suited for a baseline because it first enforces semantic
+validity, then uses finer-grained Qwen scores as tie-breakers.

@@ -1,0 +1,111 @@
+{
+  "task_id": "A2",
+  "query": "I'm looking for some beautiful waterfront locations near a lake or river.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\A2\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "waterfront",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "waterfront",
+          "urban waterfront",
+          "waterfront view",
+          "view of the waterfront",
+          "waterfront promenade",
+          "waterfront park",
+          "waterside path",
+          "place by the water",
+          "waterfront area",
+          "walking along the waterfront"
+        ],
+        "expansion_notes": "Expanded to include various typical waterfront settings, visible features, and common synonyms that capture a waterfront as a visual scene."
+      },
+      {
+        "term": "lake",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "lake",
+          "lakeshore",
+          "lakefront",
+          "a lake view",
+          "by the lake",
+          "lakeside",
+          "lake with a path",
+          "lake park",
+          "lake scenery",
+          "walking along a lake"
+        ],
+        "expansion_notes": "Expands on visible features and scenes near a lake, includes common contextual views and synonyms like 'lakeshore' and 'lakeside'."
+      },
+      {
+        "term": "river",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "river",
+          "riverfront",
+          "riverside",
+          "river view",
+          "by the river",
+          "along the river",
+          "riverbank",
+          "riverwalk",
+          "a park by the river",
+          "walking along a river"
+        ],
+        "expansion_notes": "Expands the concept to visible river settings, edge spaces, and uses related phrases like 'riverside' and 'riverwalk'."
+      },
+      {
+        "term": "beautiful",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a beautiful place by the water",
+          "beautiful waterfront",
+          "scenic waterfront",
+          "visually stunning waterfront",
+          "a picturesque waterfront",
+          "beautiful lakefront",
+          "beautiful riverside",
+          "a beautiful view by the water"
+        ],
+        "expansion_notes": "Prompts focus on place-perception and visual quality as linked to the beautiful term for waterfronts."
+      },
+      {
+        "term": "pleasant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a pleasant waterfront",
+          "pleasant place by the water",
+          "pleasant atmosphere by a lake",
+          "pleasant riverside",
+          "pleasurable waterfront spot",
+          "a welcoming waterfront",
+          "peaceful and pleasant waterfront"
+        ],
+        "expansion_notes": "Variants focus on pleasantness in the context of waterfronts, implying inviting or enjoyable atmosphere."
+      },
+      {
+        "term": "relaxing",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a relaxing waterfront",
+          "relaxing spot by the water",
+          "relaxing lakefront",
+          "relaxing riverside",
+          "peaceful and relaxing waterfront",
+          "a calming riverside place"
+        ],
+        "expansion_notes": "Focuses on relaxation and tranquility as perceived at waterfront places, expanded to lakes and rivers."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-25T13:32:38.342976+00:00",
+  "parser_version": "v2"
+}

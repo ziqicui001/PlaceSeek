@@ -1,0 +1,87 @@
+{
+  "task": {
+    "task_id": "A2",
+    "category": "affective_heavy",
+    "query_id": "A2",
+    "prompt_file": "7_QueryTasks/prompt_banks/A2.txt",
+    "primary_query": "a safe, quiet place with lots of greenery where people can read outdoors.",
+    "physical_terms": "",
+    "affective_terms": "calm; pleasant",
+    "activity": "being outdoors",
+    "expected_eval_dimensions": "overall_match; quiet_reading; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "quiet green park with reading benches",
+    "physical_terms": [
+      {
+        "term": "greenery",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "vegetation",
+        "query_evidence": "lots of greenery",
+        "inference_chain": "Explicitly stated desire for abundant greenery; therefore, greenery is a required visible element."
+      },
+      {
+        "term": "bench",
+        "requiredness": "should",
+        "source": "inferred_from_activity",
+        "evidence_type": "object",
+        "query_evidence": "where people can read outdoors",
+        "inference_chain": "Rule A: People reading outdoors need a place to sit; benches are the standard street-view seating affordance for reading."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "safe",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "safety",
+        "query_evidence": "safe",
+        "inference_chain": "Directly stated requirement for safety."
+      },
+      {
+        "term": "quiet",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "quietness",
+        "query_evidence": "quiet",
+        "inference_chain": "Directly stated requirement for quietness."
+      },
+      {
+        "term": "calm",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "safe, quiet, lots of greenery, reading outdoors",
+        "inference_chain": "Rule C: Archetype is quiet green park for reading. Users seeking this setup nearly always desire a calm atmosphere."
+      },
+      {
+        "term": "peaceful",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "safe, quiet, lots of greenery, reading outdoors",
+        "inference_chain": "Rule C: Archetype is quiet green park for reading. A peaceful feeling is a latent but almost universal expectation."
+      }
+    ],
+    "activities": [
+      "reading",
+      "being outdoors",
+      "sitting"
+    ],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "bench in greenery",
+      "quiet safe park",
+      "outdoor reading bench",
+      "calm peaceful seating area"
+    ],
+    "overall_confidence": 0.99
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-06-01T09:14:30.411214+00:00",
+  "parser_version": "v2"
+}

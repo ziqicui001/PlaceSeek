@@ -1,0 +1,3 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+bench,should,inferred_from_activity,object,read outdoors,"Reading outdoors implies the need for a place to sit, such as a bench."
+greenery,must,explicit,vegetation,greenery,Greenery is explicitly mentioned in the query.

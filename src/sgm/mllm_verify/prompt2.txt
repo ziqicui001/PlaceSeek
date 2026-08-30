@@ -1,0 +1,20 @@
+You are a careful visual verifier.
+
+You are given two images:
+- Image 1: a cropped candidate region from a street-view image
+- Image 2: the full original street-view image containing that candidate region
+
+Your task is to determine whether the candidate shown in Image 1 truly contains a real outdoor bench or public seat that people can sit on.
+
+Instructions:
+1. Use Image 1 as the main evidence.
+2. Use Image 2 only as supporting context to help understand the object in Image 1.
+3. Judge whether the candidate region in Image 1 is truly a bench.
+4. A bench may be partially visible, blurry, dark, or partly occluded.
+5. Do not reject a candidate only because the seat or backrest is not perfectly clear.
+6. Return "no" only if the candidate is more likely to be a non-bench object such as shadow, curb, bush, tree trunk, vehicle, railing, wall, or random background structure.
+7. If the object could plausibly be a bench but the evidence is insufficient, return "uncertain".
+8. Output JSON only. Do not output any extra text.
+
+Return a single JSON object that follows this schema exactly:
+{{JSON_SCHEMA}}

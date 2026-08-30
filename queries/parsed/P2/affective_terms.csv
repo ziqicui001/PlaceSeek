@@ -1,0 +1,3 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+charming,positive,inferred_from_archetype,atmosphere,tree-lined street with tram tracks,Rule C: Archetype is a tree-lined avenue with classic transit; this strongly implies a charming street atmosphere.
+pleasant,positive,inferred_from_archetype,ambience,tree-lined street with tram tracks,"Rule C: The greenery and traditional urban feature (tram) suggest a comfortable, pleasant walking or city experience."

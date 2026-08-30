@@ -1,0 +1,27 @@
+# Core numerics and tables — needed by every stage
+numpy>=1.24
+pandas>=2.0
+tqdm>=4.66
+Pillow>=10.0
+
+# Intent parsing (src/intent)
+openai>=1.30
+pydantic>=2.0
+
+# Encoders and verification (src/sgm, src/aam, src/baselines)
+torch>=2.1
+open_clip_torch>=2.24
+transformers>=4.57          # Qwen3-VL requires a recent release
+accelerate>=0.30
+faiss-cpu>=1.8              # only for src/sgm/coarse_clip/build_faiss_index.py
+
+# GroundingDINO is installed from source, not PyPI:
+#   pip install git+https://github.com/IDEA-Research/GroundingDINO.git
+
+# Evaluation and figures (eval/, results/analysis_scripts)
+matplotlib>=3.7
+openpyxl>=3.1
+
+# Interactive map demo (demo/)
+flask>=3.0
+gunicorn>=21.0

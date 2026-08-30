@@ -1,0 +1,3 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+tree-lined street,must,explicit,vegetation,tree-lined street,Direct query for a street visibly lined with trees along its sides.
+tram track,must,explicit,object,tram tracks running down the middle,User explicitly requests visible tram tracks along the street center.

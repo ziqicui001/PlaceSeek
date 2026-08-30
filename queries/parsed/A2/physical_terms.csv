@@ -1,0 +1,3 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+greenery,must,explicit,vegetation,lots of greenery,"Explicitly stated desire for abundant greenery; therefore, greenery is a required visible element."
+bench,should,inferred_from_activity,object,where people can read outdoors,Rule A: People reading outdoors need a place to sit; benches are the standard street-view seating affordance for reading.

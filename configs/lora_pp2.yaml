@@ -1,0 +1,52 @@
+# PlaceSeek — LoRA adaptation of OpenCLIP on Place Pulse 2.0
+#
+# The paper reports only the learning rate and batch size. The remaining
+# hyper-parameters are recorded here because they cannot be recovered from the
+# paper alone.
+#
+# !! INCOMPLETE !! The training script that produced the released checkpoint is
+# not yet part of this repository, and the fields marked TODO below must be
+# filled in from the original training run before this file can be trusted.
+# See docs/known-gaps.md.
+
+base_model: openclip_vit_l14           # see configs/models.yaml
+checkpoint: epoch04_merged_full.pt     # LoRA merged into the base weights
+checkpoint_release: TODO               # URL once the weights are published
+
+adaptation:
+  # The text encoder stays frozen so that zero-shot text retrieval keeps
+  # working; only the image tower is adapted.
+  image_encoder: lora
+  text_encoder: frozen
+  rank: TODO
+  alpha: TODO
+  dropout: TODO
+  target_modules: TODO                 # e.g. [q_proj, k_proj, v_proj, out_proj]
+
+optimization:
+  learning_rate: 1.0e-4                # reported in the paper
+  batch_size: 60                       # reported in the paper
+  optimizer: TODO
+  weight_decay: TODO
+  lr_schedule: TODO
+  warmup_steps: TODO
+  epochs: 4                            # inferred from the checkpoint name
+  precision: TODO
+  seed: TODO
+
+supervision:
+  dataset: Place Pulse 2.0
+  citation: Dubey et al., ECCV 2016
+  download: http://placepulse.media.mit.edu/
+  # Pairwise "which image looks more X?" judgments on six dimensions.
+  dimensions: [safer, livelier, more_beautiful, wealthier, more_depressing, more_boring]
+  objective: TODO                      # pairwise ranking loss formulation
+  split_strategy: TODO
+  split_seed: TODO
+
+reported_result:
+  # Macro-average pairwise win rate on the held-out test split.
+  metric: macro_average_pairwise_win_rate
+  placeseek_adapted: 0.657
+  baseline_range: [0.506, 0.531]       # four vision-language baselines
+  evidence: TODO                       # per-dimension table to be added

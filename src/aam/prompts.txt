@@ -1,0 +1,17 @@
+full_query: a safe, quiet place
+
+safe_prompt: a safe place
+quiet_prompt: a quiet place
+
+quiet_ensemble:
+a quiet place
+a peaceful place
+a calm place
+
+pp2_axes:
+a safe place
+a lively place
+a depressing place
+a beautiful place
+a boring place
+a wealthy place

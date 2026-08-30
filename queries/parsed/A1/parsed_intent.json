@@ -1,0 +1,109 @@
+{
+  "task": {
+    "task_id": "t1",
+    "query_id": "t1",
+    "category": "adhoc",
+    "primary_query": "I want to find a walkable street surrounded by vintage-style historic buildings.",
+    "enabled": "1"
+  },
+  "parsed_intent": {
+    "archetype": "historic pedestrian street",
+    "physical_terms": [
+      {
+        "term": "sidewalk",
+        "requiredness": "must",
+        "source": "inferred_from_concept",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "walkable street",
+        "inference_chain": "Rule B: a walkable street requires a visible sidewalk or wide pedestrian pavement as its primary physical evidence."
+      },
+      {
+        "term": "low traffic",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "traffic",
+        "query_evidence": "walkable street",
+        "inference_chain": "Rule B: walkability implies low vehicular presence or a pedestrian-priority zone."
+      },
+      {
+        "term": "heritage building facade",
+        "requiredness": "must",
+        "source": "inferred_from_concept",
+        "evidence_type": "facade",
+        "query_evidence": "vintage-style historic buildings",
+        "inference_chain": "Rule B: 'vintage-style historic' specifies classical or heritage architecture with period details — not a generic building or simply an aged structure."
+      },
+      {
+        "term": "ornate architectural detail",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "facade detail",
+        "query_evidence": "vintage-style historic buildings",
+        "inference_chain": "Rule B: vintage-style implies decorative period detailing visible on facades (cornices, arched windows, carved stonework)."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "walkable",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "walkability",
+        "query_evidence": "walkable street",
+        "inference_chain": "Directly requested as a walkable street."
+      },
+      {
+        "term": "vintage-style",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "style/character",
+        "query_evidence": "vintage-style historic buildings",
+        "inference_chain": "Directly stated in building style."
+      },
+      {
+        "term": "historic",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "style/character",
+        "query_evidence": "historic buildings",
+        "inference_chain": "Directly stated in building style."
+      },
+      {
+        "term": "charming",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "walkable street surrounded by vintage-style historic buildings",
+        "inference_chain": "Rule C: Archetype is historic pedestrian street. Users seeking walkable historic streets desire charm and atmospheric character, even without stating it."
+      },
+      {
+        "term": "beautiful",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "aesthetics",
+        "query_evidence": "walkable street surrounded by vintage-style historic buildings",
+        "inference_chain": "Rule C: Archetype is historic pedestrian street. Aesthetic appreciation of the environment is a latent but near-universal desire in this archetype."
+      },
+      {
+        "term": "pleasant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "comfort/atmosphere",
+        "query_evidence": "walkable street surrounded by vintage-style historic buildings",
+        "inference_chain": "Rule C: Archetype is historic pedestrian street. A comfortable, pleasant walking experience is implied by the combination of walkability and architectural appreciation."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "walkable sidewalk",
+      "heritage building facade",
+      "ornate architectural detail",
+      "vintage-style historic street"
+    ],
+    "overall_confidence": 0.99
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-21T14:44:40.112434+00:00",
+  "parser_version": "v2"
+}

@@ -1,0 +1,84 @@
+{
+  "task": {
+    "task_id": "A2",
+    "category": "affective_heavy",
+    "query_id": "A2",
+    "prompt_file": "7_QueryTasks/prompt_banks/A2.txt",
+    "primary_query": "I'm looking for some beautiful waterfront locations near a lake or river.",
+    "physical_terms": "",
+    "affective_terms": "calm; pleasant",
+    "activity": "being outdoors",
+    "expected_eval_dimensions": "overall_match; quiet_reading; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "beautiful waterfront",
+    "physical_terms": [
+      {
+        "term": "waterfront",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "waterfront locations",
+        "inference_chain": "Explicitly requests a location directly facing or adjacent to a water body."
+      },
+      {
+        "term": "lake",
+        "requiredness": "should",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "near a lake",
+        "inference_chain": "User specifies proximity to a lake as a context for the waterfront."
+      },
+      {
+        "term": "river",
+        "requiredness": "should",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "near a river",
+        "inference_chain": "User specifies proximity to a river as a context for the waterfront."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "beautiful",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "aesthetic",
+        "query_evidence": "beautiful",
+        "inference_chain": "User explicitly requests a beautiful location, emphasizing visual quality."
+      },
+      {
+        "term": "pleasant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "beautiful waterfront",
+        "inference_chain": "Rule C: Beautiful waterfront archetype implies a pleasant, enjoyable ambiance is nearly always desired."
+      },
+      {
+        "term": "relaxing",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "beautiful waterfront",
+        "inference_chain": "Rule C: Beautiful waterfront places are typically sought for their relaxing quality; user is likely to want this as a latent affective need."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "beautiful waterfront",
+      "lake waterfront",
+      "river waterfront",
+      "pleasant waterfront",
+      "relaxing waterfront"
+    ],
+    "overall_confidence": 0.97
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-25T13:32:38.342976+00:00",
+  "parser_version": "v2"
+}

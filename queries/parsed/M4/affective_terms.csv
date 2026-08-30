@@ -1,0 +1,4 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+relaxing,positive,explicit,atmosphere,relaxing,Explicitly described as relaxing.
+comfortable,positive,explicit,comfort,comfortable,Explicitly mentioned as comfortable.
+pleasant,positive,inferred_from_archetype,atmosphere,relaxing and comfortable public square,Rule C: People seeking a relaxing public square desire a pleasant overall experience.

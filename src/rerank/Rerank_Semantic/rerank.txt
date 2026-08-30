@@ -1,0 +1,11 @@
+conda activate DINO
+
+python 3_Rerank/Rerank_Semantic/rerank_semantic.py `
+  --input_csv "2.1_PP2CLIP/PP2CLIP_Results/M2/m4/skyscraper/m2_m4_skyscraper_pp2clip_affective_scores.csv" `
+  --output_csv "3_Rerank/Rerank_Semantic/M2_m4_skyscraper/m2_m4_skyscraper_semantic_reranked.csv" `
+  --final_mode qwen
+
+
+python 3_Rerank/Rerank_Semantic/rerank_semantic.py `
+  --input_root 8_Ablation_SemanticGrounded/results `
+  --output_name ranking_reranked.csv

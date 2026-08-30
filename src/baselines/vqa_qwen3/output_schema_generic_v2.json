@@ -1,0 +1,15 @@
+{
+    "match_label": 0,
+    "overall_score": 0,
+    "physical_match_score": 0.0,
+    "affective_match_score": 0.0,
+    "activity_support_score": 0.0,
+    "spatial_relation_score": 0.0,
+    "combination_match_score": 0.0,
+    "rankworthiness_score": 0.0,
+    "certainty_score": 0.0,
+    "contradiction_score": 0.0,
+    "evidence_for": [],
+    "evidence_against": [],
+    "reason_short": ""
+  }

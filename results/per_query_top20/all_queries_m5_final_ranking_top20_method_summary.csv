@@ -1,0 +1,50 @@
+﻿query_id,method,label,status,rows_available,rows_used,csv_path,rank_col,score_col,image_col,yaw_col
+P2,m1_clip,M1 CLIP,ok,280,20,D:\AAG\Milano_SVI\lang2img\0_M1_CLIP\M1_Results\P2\p2_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+P2,m2_finetuned_clip,M2 FT-CLIP,ok,465,20,D:\AAG\Milano_SVI\lang2img\0_M2_fineturned_Clip\M2_Results\P2\p2_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+P2,b1_siglip,B1 SigLIP,ok,305,20,D:\AAG\Milano_SVI\lang2img\0_B1_SigLIP\B1_Results\P2\p2_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+P2,m3_qwen_rerank,M3 Qwen,ok,280,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_M3\M3_Results\P2\p2_m3_qwen_reranked.csv,final_rank,score_bank_top2mean,best_view_path,best_yaw
+P2,placeseek_affective_only,PlaceSeek-A (w/o physical),ok,280,20,D:\AAG\Milano_SVI\lang2img\2.2_Ablation_Affective\Affective_Only_Results\P2\p2_m1_affective_only_reranked.csv,final_rank,affective_only_score,best_view_path,best_yaw
+P2,placeseek_physical_m5,PlaceSeek-P (w/o affective),ok,23,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Semantic\P2_m5_physical\p2_m5_physical_semantic_reranked.csv,final_rank,physical_rule_score,img_path,best_yaw
+P2,placeseek_physical_affective_m5,PlaceSeek-P+A,ok,23,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Affective\P2_m5_physical_affective\p2_m5_physical_affective_reranked.csv,final_rank,physical_affective_score,img_path,best_yaw
+P4,m1_clip,M1 CLIP,ok,365,20,D:\AAG\Milano_SVI\lang2img\0_M1_CLIP\M1_Results\P4\p4_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+P4,m2_finetuned_clip,M2 FT-CLIP,ok,295,20,D:\AAG\Milano_SVI\lang2img\0_M2_fineturned_Clip\M2_Results\P4\p4_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+P4,b1_siglip,B1 SigLIP,ok,220,20,D:\AAG\Milano_SVI\lang2img\0_B1_SigLIP\B1_Results\P4\p4_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+P4,m3_qwen_rerank,M3 Qwen,ok,20,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_M3\M3_Results\P4\p4_m3_qwen_reranked.csv,final_rank,score_bank_top2mean,best_view_path,best_yaw
+P4,placeseek_affective_only,PlaceSeek-A (w/o physical),ok,365,20,D:\AAG\Milano_SVI\lang2img\2.2_Ablation_Affective\Affective_Only_Results\P4\p4_m1_affective_only_reranked.csv,final_rank,affective_only_score,best_view_path,best_yaw
+P4,placeseek_physical_m5,PlaceSeek-P (w/o affective),ok,329,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Semantic\P4_m5_physical\p4_m5_physical_semantic_reranked.csv,final_rank,physical_rule_score,img_path,best_yaw
+P4,placeseek_physical_affective_m5,PlaceSeek-P+A,ok,329,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Affective\P4_m5_physical_affective\p4_m5_physical_affective_reranked.csv,final_rank,physical_affective_score,img_path,best_yaw
+A3,m1_clip,M1 CLIP,ok,370,20,D:\AAG\Milano_SVI\lang2img\0_M1_CLIP\M1_Results\A3\a3_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A3,m2_finetuned_clip,M2 FT-CLIP,ok,255,20,D:\AAG\Milano_SVI\lang2img\0_M2_fineturned_Clip\M2_Results\A3\a3_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A3,b1_siglip,B1 SigLIP,ok,381,20,D:\AAG\Milano_SVI\lang2img\0_B1_SigLIP\B1_Results\A3\a3_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A3,m3_qwen_rerank,M3 Qwen,ok,370,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_M3\M3_Results\A3\a3_m3_qwen_reranked.csv,final_rank,score_bank_top2mean,best_view_path,best_yaw
+A3,placeseek_affective_only,PlaceSeek-A (w/o physical),ok,370,20,D:\AAG\Milano_SVI\lang2img\2.2_Ablation_Affective\Affective_Only_Results\A3\a3_m1_affective_only_reranked.csv,final_rank,affective_only_score,best_view_path,best_yaw
+A3,placeseek_physical_m5,PlaceSeek-P (w/o affective),ok,352,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Semantic\A3_m5_physical\a3_m5_physical_semantic_reranked.csv,final_rank,physical_rule_score,img_path,best_yaw
+A3,placeseek_physical_affective_m5,PlaceSeek-P+A,ok,352,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Affective\A3_m5_physical_affective\a3_m5_physical_affective_reranked.csv,final_rank,physical_affective_score,img_path,best_yaw
+A4,m1_clip,M1 CLIP,ok,473,20,D:\AAG\Milano_SVI\lang2img\0_M1_CLIP\M1_Results\A4\a4_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A4,m2_finetuned_clip,M2 FT-CLIP,ok,455,20,D:\AAG\Milano_SVI\lang2img\0_M2_fineturned_Clip\M2_Results\A4\a4_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A4,b1_siglip,B1 SigLIP,ok,399,20,D:\AAG\Milano_SVI\lang2img\0_B1_SigLIP\B1_Results\A4\a4_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A4,m3_qwen_rerank,M3 Qwen,ok,20,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_M3\M3_Results\A4\a4_m3_qwen_reranked.csv,final_rank,score_bank_top2mean,best_view_path,best_yaw
+A4,placeseek_affective_only,PlaceSeek-A (w/o physical),ok,473,20,D:\AAG\Milano_SVI\lang2img\2.2_Ablation_Affective\Affective_Only_Results\A4\a4_m1_affective_only_reranked.csv,final_rank,affective_only_score,best_view_path,best_yaw
+A4,placeseek_physical_m5,PlaceSeek-P (w/o affective),ok,51,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Semantic\A4_m5_physical\a4_m5_physical_semantic_reranked.csv,final_rank,physical_rule_score,img_path,best_yaw
+A4,placeseek_physical_affective_m5,PlaceSeek-P+A,ok,51,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Affective\A4_m5_physical_affective\a4_m5_physical_affective_reranked.csv,final_rank,physical_affective_score,img_path,best_yaw
+A5,m1_clip,M1 CLIP,ok,433,20,D:\AAG\Milano_SVI\lang2img\0_M1_CLIP\M1_Results\A5\a5_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A5,m2_finetuned_clip,M2 FT-CLIP,ok,389,20,D:\AAG\Milano_SVI\lang2img\0_M2_fineturned_Clip\M2_Results\A5\a5_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A5,b1_siglip,B1 SigLIP,ok,320,20,D:\AAG\Milano_SVI\lang2img\0_B1_SigLIP\B1_Results\A5\a5_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+A5,m3_qwen_rerank,M3 Qwen,ok,433,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_M3\M3_Results\A5\a5_m3_qwen_reranked.csv,final_rank,score_bank_top2mean,best_view_path,best_yaw
+A5,placeseek_affective_only,PlaceSeek-A (w/o physical),ok,433,20,D:\AAG\Milano_SVI\lang2img\2.2_Ablation_Affective\Affective_Only_Results\A5\a5_m1_affective_only_reranked.csv,final_rank,affective_only_score,best_view_path,best_yaw
+A5,placeseek_physical_m5,PlaceSeek-P (w/o affective),ok,219,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Semantic\A5_m5_physical\a5_m5_physical_semantic_reranked.csv,final_rank,physical_rule_score,img_path,best_yaw
+A5,placeseek_physical_affective_m5,PlaceSeek-P+A,ok,219,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Affective\A5_m5_physical_affective\a5_m5_physical_affective_reranked.csv,final_rank,physical_affective_score,img_path,best_yaw
+M2,m1_clip,M1 CLIP,ok,393,20,D:\AAG\Milano_SVI\lang2img\0_M1_CLIP\M1_Results\M2\m2_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+M2,m2_finetuned_clip,M2 FT-CLIP,ok,405,20,D:\AAG\Milano_SVI\lang2img\0_M2_fineturned_Clip\M2_Results\M2\m2_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+M2,b1_siglip,B1 SigLIP,ok,415,20,D:\AAG\Milano_SVI\lang2img\0_B1_SigLIP\B1_Results\M2\m2_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+M2,m3_qwen_rerank,M3 Qwen,ok,393,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_M3\M3_Results\M2\m2_m3_qwen_reranked.csv,final_rank,score_bank_top2mean,best_view_path,best_yaw
+M2,placeseek_affective_only,PlaceSeek-A (w/o physical),ok,393,20,D:\AAG\Milano_SVI\lang2img\2.2_Ablation_Affective\Affective_Only_Results\M2\m2_m1_affective_only_reranked.csv,final_rank,affective_only_score,best_view_path,best_yaw
+M2,placeseek_physical_m5,PlaceSeek-P (w/o affective),ok,143,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Semantic\M2_m5_physical\m2_m5_physical_semantic_reranked.csv,final_rank,physical_rule_score,img_path,best_yaw
+M2,placeseek_physical_affective_m5,PlaceSeek-P+A,ok,143,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Affective\M2_m5_physical_affective\m2_m5_physical_affective_reranked.csv,final_rank,physical_affective_score,img_path,best_yaw
+M3,m1_clip,M1 CLIP,ok,363,20,D:\AAG\Milano_SVI\lang2img\0_M1_CLIP\M1_Results\M3\m3_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+M3,m2_finetuned_clip,M2 FT-CLIP,ok,264,20,D:\AAG\Milano_SVI\lang2img\0_M2_fineturned_Clip\M2_Results\M3\m3_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+M3,b1_siglip,B1 SigLIP,ok,324,20,D:\AAG\Milano_SVI\lang2img\0_B1_SigLIP\B1_Results\M3\m3_candidates_baseline_q99_top2mean.csv,rank,score_bank_top2mean,best_view_path,best_yaw
+M3,m3_qwen_rerank,M3 Qwen,ok,20,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_M3\M3_Results\M3\m3_m3_qwen_reranked.csv,final_rank,score_bank_top2mean,best_view_path,best_yaw
+M3,placeseek_affective_only,PlaceSeek-A (w/o physical),ok,363,20,D:\AAG\Milano_SVI\lang2img\2.2_Ablation_Affective\Affective_Only_Results\M3\m3_m1_affective_only_reranked.csv,final_rank,affective_only_score,best_view_path,best_yaw
+M3,placeseek_physical_m5,PlaceSeek-P (w/o affective),ok,66,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Semantic\M3_m5_physical\m3_m5_physical_semantic_reranked.csv,final_rank,physical_rule_score,img_path,best_yaw
+M3,placeseek_physical_affective_m5,PlaceSeek-P+A,ok,66,20,D:\AAG\Milano_SVI\lang2img\3_Rerank\Rerank_Affective\M3_m5_physical_affective\m3_m5_physical_affective_reranked.csv,final_rank,physical_affective_score,img_path,best_yaw

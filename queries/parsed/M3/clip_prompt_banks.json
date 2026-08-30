@@ -1,0 +1,131 @@
+{
+  "task_id": "M3",
+  "query": "a well-maintained street with artistic murals or graffiti.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\M3\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "artistic mural",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "artistic mural",
+          "wall mural",
+          "colorful mural on a building",
+          "large mural painting",
+          "street art mural",
+          "urban mural art",
+          "public mural on a wall",
+          "building with an art mural",
+          "murals in the cityscape"
+        ],
+        "expansion_notes": "Expanded to include variations emphasizing visible, artistic wall paintings in urban settings. Includes both object and contextual scene prompts."
+      },
+      {
+        "term": "graffiti",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "graffiti",
+          "graffiti art",
+          "colorful graffiti wall",
+          "street graffiti",
+          "urban graffiti",
+          "decorative graffiti",
+          "graffiti-covered wall",
+          "building with graffiti",
+          "outdoor graffiti art"
+        ],
+        "expansion_notes": "Prompt variants target graffiti as an urban art object, shown in different urban/public wall contexts. Both simple and contextual variants are included."
+      },
+      {
+        "term": "clean pavement",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "clean pavement",
+          "tidy sidewalk",
+          "well-kept street pavement",
+          "pavement with no litter",
+          "neat sidewalks",
+          "clean urban street",
+          "orderly pavement",
+          "freshly swept pavement"
+        ],
+        "expansion_notes": "Expansion focuses on visible, orderly pavement characteristics, as expected in a well-maintained street. Variants mix direct and contextual cues."
+      },
+      {
+        "term": "intact building facade",
+        "kind": "physical",
+        "source": "inferred_from_concept",
+        "prompts": [
+          "intact building facade",
+          "well-maintained building facade",
+          "undamaged building exteriors",
+          "freshly painted facades",
+          "facades with no graffiti or damage",
+          "restored building facades",
+          "clean exterior walls",
+          "building facade in good condition"
+        ],
+        "expansion_notes": "Expands to visible, well-kept exteriors, adding freshness and undamaged context suggested by 'well-maintained'."
+      },
+      {
+        "term": "well-maintained",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a well-maintained street",
+          "well-kept urban space",
+          "orderly city street",
+          "a place that looks cared for",
+          "clean and maintained streetscape",
+          "street with good upkeep"
+        ],
+        "expansion_notes": "Variants capture the affective perception of orderliness and maintenance for urban street scenes."
+      },
+      {
+        "term": "artistic",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "artistic atmosphere",
+          "creative urban street",
+          "an artsy neighborhood",
+          "a street with creative expression",
+          "street with an artistic vibe"
+        ],
+        "expansion_notes": "Expands artistic in terms of affective, creative ambiance or atmosphere, focusing on public/urban contexts."
+      },
+      {
+        "term": "vibrant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "vibrant street life",
+          "a lively and colorful street",
+          "energetic urban scene",
+          "a place full of energy",
+          "vibrant public space"
+        ],
+        "expansion_notes": "Focuses on visual perception of vibrancy through energy and color in an urban setting."
+      },
+      {
+        "term": "inviting",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "inviting street",
+          "welcoming urban space",
+          "an appealing city street",
+          "a place that feels inviting",
+          "street with a friendly atmosphere"
+        ],
+        "expansion_notes": "Expansion aims to describe the affective impression of being inviting and welcoming in a street setting."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-28T15:13:22.845695+00:00",
+  "parser_version": "v2"
+}

@@ -1,0 +1,5 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+sidewalk,must,inferred_from_concept,spatial affordance,walkable street,Rule B: a walkable street requires a visible sidewalk or wide pedestrian pavement as its primary physical evidence.
+low traffic,should,inferred_from_concept,traffic,walkable street,Rule B: walkability implies low vehicular presence or a pedestrian-priority zone.
+heritage building facade,must,inferred_from_concept,facade,vintage-style historic buildings,Rule B: 'vintage-style historic' specifies classical or heritage architecture with period details — not a generic building or simply an aged structure.
+ornate architectural detail,should,inferred_from_concept,facade detail,vintage-style historic buildings,"Rule B: vintage-style implies decorative period detailing visible on facades (cornices, arched windows, carved stonework)."

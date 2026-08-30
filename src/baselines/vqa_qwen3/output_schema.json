@@ -1,0 +1,20 @@
+{
+  "match_label": 0,
+  "overall_score": 0,
+  "object_presence_score_greenery": 0.0,
+  "evidence_strength_score_greenery": 0.0,
+  "seating_presence_score": 0.0,
+  "evidence_strength_score_seating": 0.0,
+  "perceived_safety_score": 0.0,
+  "evidence_safe": [],
+  "evidence_strength_score_safe": 0.0,
+  "perceived_quietness_score": 0.0,
+  "evidence_quiet": [],
+  "evidence_strength_score_quiet": 0.0,
+  "activity_support_score": 0.0,
+  "combination_match_score": 0.0,
+  "rankworthiness_score": 0.0,
+  "certainty_score": 0.0,
+  "contradiction_score": 0.0,
+  "reason_short": ""
+}

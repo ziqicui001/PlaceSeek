@@ -1,0 +1,92 @@
+{
+  "task": {
+    "task_id": "P4",
+    "category": "physical_heavy",
+    "query_id": "P4",
+    "prompt_file": "7_QueryTasks/prompt_banks/P4.txt",
+    "primary_query": "a wealthy and safe street.",
+    "physical_terms": "seating; bench; trees",
+    "affective_terms": "",
+    "activity": "sitting",
+    "expected_eval_dimensions": "overall_match; physical_evidence; greenery_level; shade_level",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "upscale safe street",
+    "physical_terms": [
+      {
+        "term": "high-end storefront",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "object",
+        "query_evidence": "wealthy",
+        "inference_chain": "Rule B: Signifiers of a 'wealthy' street in street-view imagery include visible high-end or luxury storefronts with upscale signage and facades."
+      },
+      {
+        "term": "well-maintained sidewalk",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "wealthy",
+        "inference_chain": "Rule B: 'Wealthy' streets are usually characterized by well-maintained, clean sidewalks or pavements."
+      },
+      {
+        "term": "street lighting",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "object",
+        "query_evidence": "safe",
+        "inference_chain": "Rule B: 'Safe' streets commonly offer visible street lighting, which is a concrete feature associated with the perception of safety."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "wealthy",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "affluence",
+        "query_evidence": "wealthy",
+        "inference_chain": "Directly stated quality requirement of affluence."
+      },
+      {
+        "term": "safe",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "safety",
+        "query_evidence": "safe",
+        "inference_chain": "Directly stated quality requirement for personal security."
+      },
+      {
+        "term": "clean",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "cleanliness",
+        "query_evidence": "",
+        "inference_chain": "Rule C: Archetype is upscale safe street. Wealthy and safe streets strongly imply cleanliness as a latent affective/perceptual desire."
+      },
+      {
+        "term": "orderly",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "orderliness",
+        "query_evidence": "",
+        "inference_chain": "Rule C: Archetype is upscale safe street. A desire for an orderly, well-organized appearance is implied by the combination of affluence and safety."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "luxury storefront",
+      "well-maintained sidewalk",
+      "street lighting",
+      "clean wealthy street",
+      "orderly safe street"
+    ],
+    "overall_confidence": 0.93
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-29T09:38:56.407984+00:00",
+  "parser_version": "v2"
+}

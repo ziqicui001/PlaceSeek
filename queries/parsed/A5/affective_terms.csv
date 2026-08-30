@@ -1,0 +1,4 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+lively,positive,explicit,atmosphere,lively,The user explicitly describes the desired atmosphere as lively.
+vibrant,positive,inferred_from_archetype,atmosphere,lively waterside place,"Rule C: The lively waterside promenade archetype strongly implies the user seeks a vibrant, energetic environment."
+pleasant,positive,inferred_from_archetype,pleasantness,lively waterside place,Rule C: Waterside promenades are generally sought for their pleasantness; this is a latent affective desire.

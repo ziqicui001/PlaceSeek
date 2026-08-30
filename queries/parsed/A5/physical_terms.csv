@@ -1,0 +1,2 @@
+term,requiredness,source,evidence_type,query_evidence,inference_chain
+water feature,must,explicit,object,waterside place,"The query explicitly asks for a waterside location; visible water (river, lake, canal) is required."

@@ -1,0 +1,7 @@
+walkable street
+walkable neighborhood
+street good for walking
+pedestrian-friendly street
+inviting for walking
+safe for walking
+comfortable to walk along

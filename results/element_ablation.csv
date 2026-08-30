@@ -1,0 +1,4 @@
+stage,description,precision@5
+clip_only,OpenCLIP coarse retrieval on the element term alone,73.3
+clip_dino,plus GroundingDINO object-level localization,80.0
+clip_dino_mllm,plus Qwen3-VL region verification (full SGM),88.9

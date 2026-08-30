@@ -1,0 +1,82 @@
+{
+  "task": {
+    "task_id": "A5",
+    "category": "affective_heavy",
+    "query_id": "A5",
+    "prompt_file": "7_QueryTasks/prompt_banks/A5.txt",
+    "primary_query": "I'm looking for a lively waterside place in the city.",
+    "physical_terms": "",
+    "affective_terms": "lively; waterside",
+    "activity": "being outdoors",
+    "expected_eval_dimensions": "overall_match; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "lively waterside promenade",
+    "physical_terms": [
+      {
+        "term": "water",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "waterside place",
+        "inference_chain": "The query explicitly asks for a waterside location; visible water (river, lake, canal) is required."
+      },
+      {
+        "term": "crowd",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "lively",
+        "inference_chain": "A lively atmosphere in a street-view image typically manifests through a visible crowd or groups of people."
+      },
+      {
+        "term": "promenade",
+        "requiredness": "should",
+        "source": "inferred_from_archetype",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "lively waterside place",
+        "inference_chain": "A lively waterside place often matches the archetype of a riverside/quayside promenade with walkways and seating; this spatial feature is typically present and visible."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "lively",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "atmosphere",
+        "query_evidence": "lively",
+        "inference_chain": "The user explicitly describes the desired atmosphere as lively."
+      },
+      {
+        "term": "vibrant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "lively waterside place",
+        "inference_chain": "Rule C: The lively waterside promenade archetype strongly implies the user seeks a vibrant, energetic environment."
+      },
+      {
+        "term": "pleasant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "pleasantness",
+        "query_evidence": "lively waterside place",
+        "inference_chain": "Rule C: Waterside promenades are generally sought for their pleasantness; this is a latent affective desire."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "lively waterside promenade",
+      "vibrant riverside crowd",
+      "waterfront with people"
+    ],
+    "overall_confidence": 0.93
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-25T19:31:26.729745+00:00",
+  "parser_version": "v2"
+}

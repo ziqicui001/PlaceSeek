@@ -1,0 +1,3 @@
+python 3_Rerank/Rerank_Affective/rerank_affective.py `
+  --input_csv "3_Rerank/Rerank_Semantic/M2_m4_skyscraper/m2_m4_skyscraper_semantic_reranked.csv" `
+  --output_csv "3_Rerank/Rerank_Affective/M2_m4_skyscraper/m2_m4_skyscraper_affective_reranked.csv"

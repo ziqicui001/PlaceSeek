@@ -1,0 +1,28 @@
+{
+  "experiment_id": "semantic_grounded_ablation",
+  "baseline_quantile": 0.99,
+  "baseline_n": 3000,
+  "batch_size": 65536,
+  "device": "cuda",
+  "amp": true,
+  "image_root": "0_Dataprocessing",
+  "clip": {
+    "emb_mmap": "1.1_retrieval_Openclip/emb_out_4_L/embeddings.f16.mmap",
+    "shape_json": "1.1_retrieval_Openclip/emb_out_4_L/embeddings.shape.json",
+    "meta_csv": "1.1_retrieval_Openclip/emb_out_4_L/emb_meta.csv",
+    "views_dir": "0_Dataprocessing/views_4"
+  },
+  "dino": {
+    "config": "D:/AAG/DINO/GroundingDINO/groundingdino/config/GroundingDINO_SwinT_OGC.py",
+    "weights": "D:/AAG/DINO/weights/groundingdino_swint_ogc.pth",
+    "box_threshold": 0.35,
+    "text_threshold": 0.25
+  },
+  "qwen": {
+    "model_name": "Qwen/Qwen3-VL-2B-Instruct",
+    "prompt_file": "1.3_Qwen3/prompt_generic.txt",
+    "schema_file": "1.3_Qwen3/output_generic.json",
+    "crop_expand": 0.10,
+    "save_crops": true
+  }
+}

@@ -1,0 +1,2 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+modern,positive,explicit,style,modern,User explicitly requests a modern style.

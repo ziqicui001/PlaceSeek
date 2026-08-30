@@ -1,0 +1,68 @@
+{
+  "task": {
+    "task_id": "M1",
+    "category": "mixed_tension_aware",
+    "query_id": "M1",
+    "prompt_file": "7_QueryTasks/prompt_banks/M1_safe_quiet_greenery_reading.txt",
+    "primary_query": "a safe and quiet place with greenery where people can read outdoors",
+    "physical_terms": "greenery",
+    "affective_terms": "safe; quiet",
+    "activity": "reading",
+    "expected_eval_dimensions": "overall_match; quiet_reading; safe_comfortable; greenery_level",
+    "enabled": "1",
+    "notes": "Mixed query: original PlaceSeek-style task."
+  },
+  "parsed_intent": {
+    "physical_terms": [
+      {
+        "term": "bench",
+        "requiredness": "should",
+        "source": "inferred_from_activity",
+        "evidence_type": "object",
+        "query_evidence": "read outdoors",
+        "inference_chain": "Reading outdoors implies the need for a place to sit, such as a bench."
+      },
+      {
+        "term": "greenery",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "vegetation",
+        "query_evidence": "greenery",
+        "inference_chain": "Greenery is explicitly mentioned in the query."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "safe",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "safety",
+        "query_evidence": "safe",
+        "inference_chain": "Safety is an explicit affective requirement."
+      },
+      {
+        "term": "quiet",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "quietness",
+        "query_evidence": "quiet",
+        "inference_chain": "Quietness is an explicit affective requirement."
+      }
+    ],
+    "activities": [
+      "reading outdoors"
+    ],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "greenery",
+      "bench",
+      "safe place",
+      "quiet place",
+      "reading outdoors"
+    ],
+    "overall_confidence": 0.98
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-15T13:06:18.716437+00:00"
+}

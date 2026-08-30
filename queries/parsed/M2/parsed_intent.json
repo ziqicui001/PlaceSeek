@@ -1,0 +1,47 @@
+{
+  "task": {
+    "task_id": "M2",
+    "category": "mixed_tension_aware",
+    "query_id": "M2",
+    "prompt_file": "7_QueryTasks/prompt_banks/M2.txt",
+    "primary_query": "I want to find a modern urban place with visible skyscrapers around me.",
+    "physical_terms": "skyscraper; urban place",
+    "affective_terms": "modern",
+    "activity": "being outdoors",
+    "expected_eval_dimensions": "overall_match; physical_evidence",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "physical_terms": [
+      {
+        "term": "skyscraper",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "visible skyscrapers around me",
+        "inference_chain": "User explicitly requests visible skyscrapers."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "modern",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "style",
+        "query_evidence": "modern",
+        "inference_chain": "User explicitly requests a modern style."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "modern",
+      "skyscraper"
+    ],
+    "overall_confidence": 1.0
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-15T21:28:02.829524+00:00"
+}

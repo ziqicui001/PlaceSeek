@@ -1,0 +1,115 @@
+{
+  "task_id": "A4",
+  "query": "I'm looking for a romantic public square with visible statue or sculptures.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\A4\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "statue",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "a statue",
+          "public statue",
+          "stone statue",
+          "bronze statue",
+          "statue in the square",
+          "outdoor statue",
+          "monumental statue",
+          "historic statue",
+          "artistic statue"
+        ],
+        "expansion_notes": "Expanded with synonyms and descriptors typical for visible statues in public squares; includes art/historic context."
+      },
+      {
+        "term": "sculpture",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "a sculpture",
+          "sculptures in a plaza",
+          "public sculpture",
+          "modern sculpture",
+          "outdoor sculpture",
+          "artistic sculpture",
+          "sculptural artwork",
+          "metal sculpture",
+          "stone sculpture"
+        ],
+        "expansion_notes": "Used medium and placement variants common in squares. Included public and art descriptors."
+      },
+      {
+        "term": "open pavement",
+        "kind": "physical",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "open paved square",
+          "wide paved plaza",
+          "spacious pavement",
+          "stone-paved square",
+          "open plaza with pavement",
+          "large public pavement",
+          "expansive paved area",
+          "open pedestrian pavement"
+        ],
+        "expansion_notes": "Focused on visible open paved ground typical of squares, with qualifiers for scale and type."
+      },
+      {
+        "term": "romantic",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a romantic public square",
+          "romantic city square",
+          "romantic outdoor plaza",
+          "romantic place for couples",
+          "romantic atmosphere in a square",
+          "a square with a romantic vibe"
+        ],
+        "expansion_notes": "Contextualized for places, especially public squares, with focus on romantic mood and couple-friendly reference."
+      },
+      {
+        "term": "beautiful",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "beautiful public square",
+          "a beautiful plaza",
+          "beautiful outdoor space",
+          "a scenic and beautiful square",
+          "square with beautiful surroundings"
+        ],
+        "expansion_notes": "Used place-centric language; adapted for aesthetic appeal in visible public squares."
+      },
+      {
+        "term": "inviting",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "an inviting public square",
+          "inviting plaza",
+          "square with an inviting atmosphere",
+          "welcoming outdoor square",
+          "inviting place for visitors"
+        ],
+        "expansion_notes": "Captured perception of invitation/welcoming ambience, especially relevant for outdoor urban squares."
+      },
+      {
+        "term": "pleasant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "pleasant public square",
+          "a pleasant open plaza",
+          "pleasant atmosphere outdoors",
+          "pleasant city square",
+          "pleasant urban plaza"
+        ],
+        "expansion_notes": "Focused on perceptually pleasant city squares and outdoor plazas."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-28T14:30:23.065367+00:00",
+  "parser_version": "v2"
+}

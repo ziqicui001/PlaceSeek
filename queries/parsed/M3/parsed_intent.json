@@ -1,0 +1,100 @@
+{
+  "task": {
+    "task_id": "M3",
+    "category": "mixed_tension_aware",
+    "query_id": "M3",
+    "prompt_file": "7_QueryTasks/prompt_banks/M3.txt",
+    "primary_query": "a well-maintained street with artistic murals or graffiti.",
+    "physical_terms": "shade",
+    "affective_terms": "bright; open",
+    "activity": "being outdoors",
+    "expected_eval_dimensions": "overall_match; shade_level; safe_comfortable",
+    "enabled": "1",
+    "notes": "Record only. Runtime query text is read from prompt_file."
+  },
+  "parsed_intent": {
+    "archetype": "artistic urban street",
+    "physical_terms": [
+      {
+        "term": "artistic mural",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "artistic murals",
+        "inference_chain": "Term 'artistic murals' specifies the clear presence of visible wall paintings as a primary requirement."
+      },
+      {
+        "term": "graffiti",
+        "requiredness": "must",
+        "source": "explicit",
+        "evidence_type": "object",
+        "query_evidence": "graffiti",
+        "inference_chain": "Term 'graffiti' directly indicates the presence of artful or decorative graffiti in the street-view."
+      },
+      {
+        "term": "clean pavement",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "spatial affordance",
+        "query_evidence": "well-maintained street",
+        "inference_chain": "Rule B: A well-maintained street visually manifests as clean, orderly pavement with minimal litter or debris."
+      },
+      {
+        "term": "intact building facade",
+        "requiredness": "should",
+        "source": "inferred_from_concept",
+        "evidence_type": "object",
+        "query_evidence": "well-maintained street",
+        "inference_chain": "Rule B: Well-maintained streets are likely to have intact, undamaged building facades with fresh paint."
+      }
+    ],
+    "affective_terms": [
+      {
+        "term": "well-maintained",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "maintenance/cleanliness",
+        "query_evidence": "well-maintained street",
+        "inference_chain": "The query directly uses the term, representing positive maintenance and orderliness."
+      },
+      {
+        "term": "artistic",
+        "polarity": "positive",
+        "source": "explicit",
+        "dimension": "art/creativity",
+        "query_evidence": "artistic murals",
+        "inference_chain": "The presence of artistic murals or graffiti directly signals a creative, artistic atmosphere."
+      },
+      {
+        "term": "vibrant",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "artistic murals or graffiti",
+        "inference_chain": "Rule C: Archetype is artistic urban street. A street with art murals or graffiti nearly always reflects or seeks a vibrant, energetic atmosphere."
+      },
+      {
+        "term": "inviting",
+        "polarity": "positive",
+        "source": "inferred_from_archetype",
+        "dimension": "atmosphere",
+        "query_evidence": "well-maintained street with artistic murals",
+        "inference_chain": "Rule C: The combination of well-maintained and artistic elements implies a desire for an inviting, appealing street experience."
+      }
+    ],
+    "activities": [],
+    "constraints": [],
+    "negations": [],
+    "search_phrases": [
+      "artistic mural",
+      "graffiti",
+      "clean pavement",
+      "well-maintained street",
+      "intact building facade"
+    ],
+    "overall_confidence": 0.98
+  },
+  "model": "gpt-4.1",
+  "parsed_at": "2026-05-28T15:13:22.845695+00:00",
+  "parser_version": "v2"
+}

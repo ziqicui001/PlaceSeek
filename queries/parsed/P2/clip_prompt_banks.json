@@ -1,0 +1,76 @@
+{
+  "task_id": "P2",
+  "query": "I'm looking for a tree-lined street with tram tracks running down the middle.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\P2\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "tree-lined street",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "tree-lined street",
+          "street lined with trees",
+          "a street with rows of trees",
+          "trees along a city street",
+          "avenue with trees",
+          "urban street with greenery",
+          "trees on both sides of a road",
+          "city street shaded by trees",
+          " leafy street",
+          "green urban street"
+        ],
+        "expansion_notes": "Expanded with visual descriptions emphasizing trees lining the street. Includes variants focusing on greenery and the spatial arrangement of trees."
+      },
+      {
+        "term": "tram track",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "tram tracks",
+          "tram track running down the street",
+          "tram rails along the street",
+          "street with tram tracks",
+          "tram line in the middle of the road",
+          "urban tramway",
+          "rails in the street",
+          "streetcar tracks",
+          "historic tram tracks",
+          "tramway along a city street"
+        ],
+        "expansion_notes": "Includes direct references to tram tracks, rails, and tramways positioned in urban streets, with variations on placement and historic context."
+      },
+      {
+        "term": "charming",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "charming street scene",
+          "a charming place",
+          "a street with charm",
+          "charming urban setting",
+          "quaint street",
+          "picturesque avenue",
+          "a delightful city street"
+        ],
+        "expansion_notes": "Expands the affective quality to visually observable cues of charm, including quaintness and picturesque qualities often linked with classic tree-lined tram avenues."
+      },
+      {
+        "term": "pleasant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "pleasant street atmosphere",
+          "a pleasant outdoor place",
+          "pleasant walking street",
+          "enjoyable city street",
+          "a comfortable urban setting"
+        ],
+        "expansion_notes": "Focuses on visual cues for pleasantness in urban and street contexts, relating to comfort and enjoyment implied by the archetype."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-05-28T14:31:47.378107+00:00",
+  "parser_version": "v2"
+}

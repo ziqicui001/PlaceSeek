@@ -1,0 +1,51 @@
+# PlaceSeek — exact model identifiers
+#
+# The paper names model families; this file pins the checkpoints actually used
+# so that reported numbers can be attributed to a specific set of weights.
+
+openclip_vit_l14:
+  role: coarse retrieval encoder, and base model for the AAM adapter
+  library: open_clip
+  model_name: ViT-L-14
+  pretrained: openai
+  embedding_dim: 768
+  precision: fp16 (embeddings stored as float16 memmap)
+
+openclip_vit_l14_pp2_lora:
+  role: affective alignment encoder (AAM)
+  base: openclip_vit_l14
+  adaptation: see configs/lora_pp2.yaml
+  loader: src/baselines/ft_clip/embed_openclip_fineturned.py
+
+grounding_dino:
+  role: open-vocabulary object localization (SGM)
+  reference: Liu et al., arXiv:2303.05499
+  variant: TODO                        # e.g. groundingdino_swint_ogc
+  box_threshold: 0.35
+  text_threshold: 0.25
+
+qwen3_vl:
+  role: region-level verification (SGM), and the VQA baseline
+  huggingface_id: Qwen/Qwen3-VL-2B-Instruct
+  loader: transformers AutoModelForImageTextToText
+  max_new_tokens: 180
+  sampling: greedy
+
+siglip:
+  role: baseline encoder
+  variant: SigLIP SO400M
+  huggingface_id: TODO
+  loader: src/baselines/siglip/embed_siglip.py
+
+intent_parser_llm:
+  role: intent parser
+  provider: OpenAI
+  # The paper names ChatGPT-4o. Every parse actually released here records
+  # gpt-4.1, which is also the default in src/intent/parse_queries_v2.py.
+  # See docs/known-gaps.md; the recorded value is authoritative.
+  model: gpt-4.1
+  snapshot: TODO                       # pin the dated snapshot if known
+  temperature: unset                   # API default; never passed explicitly
+  structured_output: client.responses.parse with a pydantic schema
+  prompt: prompts/intent_parser.md
+  evidence: queries/parsed/*/parsed_intent.json (field "model")

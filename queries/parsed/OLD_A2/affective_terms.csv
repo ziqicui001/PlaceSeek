@@ -1,0 +1,4 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+beautiful,positive,explicit,aesthetic,beautiful,"User explicitly requests a beautiful location, emphasizing visual quality."
+pleasant,positive,inferred_from_archetype,atmosphere,beautiful waterfront,"Rule C: Beautiful waterfront archetype implies a pleasant, enjoyable ambiance is nearly always desired."
+relaxing,positive,inferred_from_archetype,atmosphere,beautiful waterfront,Rule C: Beautiful waterfront places are typically sought for their relaxing quality; user is likely to want this as a latent affective need.

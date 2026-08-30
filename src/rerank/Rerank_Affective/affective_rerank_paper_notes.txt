@@ -1,0 +1,191 @@
+Affective Reranking: Paper Notes
+=================================
+
+Purpose
+-------
+The affective reranking stage is applied after the semantic reranking stage in
+PlaceSeek. The semantic stage first verifies whether each candidate contains the
+required physical target using Qwen and visual evidence. The affective stage then
+reorders these semantically valid candidates so that images more aligned with the
+user's affective or perceptual intent appear earlier.
+
+For example, for a query such as:
+
+  "I want to find a modern urban place with visible skyscrapers around me."
+
+the semantic stage prioritizes images that actually contain skyscrapers, while
+the affective stage further promotes candidates that look modern or contemporary.
+
+
+Recommended Main-Text Description
+---------------------------------
+After semantic reranking, we apply an affective reranking stage to account for
+the perceptual requirement in the user query. We use Qwen verification as a
+semantic gate and then sort candidates by their affective alignment score. This
+prevents visually affective but semantically invalid images from being promoted
+above images that satisfy the physical requirement. The final ordering is
+computed using a lexicographic rule: Qwen semantic validity is considered first,
+followed by the affective score, Qwen confidence, DINO physical evidence, and
+the original CLIP retrieval score.
+
+
+Formula
+-------
+For each candidate image x, define the affective reranking key:
+
+K_aff(x) = (g(x), a(x), q(x), d_s(x), d_c(x), s_clip(x))
+
+Candidates are sorted in descending lexicographic order of K_aff(x).
+
+Definitions:
+
+- g(x): Qwen semantic validity level.
+        yes = 3, uncertain = 2, no = 1, missing = 0.
+
+- a(x): affective alignment score.
+        In the current implementation this is `s_affective_final`.
+
+- q(x): Qwen confidence score.
+
+- d_s(x): DINO physical evidence score.
+          The implementation uses `dino_max_score` when available, otherwise
+          `qwen_main_bbox_score`.
+
+- d_c(x): DINO detection count.
+          The implementation uses `dino_num_boxes` when available, otherwise
+          `dino_count_at_box_threshold`.
+
+- s_clip(x): CLIP retrieval score.
+             The implementation detects one of:
+             `score_bank_top2mean`, `clip_score_bank_top2mean`,
+             `clip_best_view_score`, `best_view_score`, or `score`.
+
+
+Implementation Mapping
+----------------------
+The current implementation is in:
+
+  3_Rerank/Rerank_Affective/rerank_affective.py
+
+It detects the following columns:
+
+- Qwen label:
+  `qwen_is_target` or `qwen_is_bench`
+
+- Affective score:
+  `s_affective_final`
+
+- Qwen confidence:
+  `qwen_confidence`
+
+- DINO score:
+  `dino_max_score` or `qwen_main_bbox_score`
+
+- DINO count:
+  `dino_num_boxes` or `dino_count_at_box_threshold`
+
+- CLIP score:
+  `score_bank_top2mean`, `clip_score_bank_top2mean`,
+  `clip_best_view_score`, `best_view_score`, or `score`
+
+The script preserves all input columns. If the input CSV already contains a
+`final_rank` from semantic reranking, it is copied to `semantic_final_rank`.
+The new affective rank is written as both:
+
+- `affective_rank`
+- `final_rank`
+
+The reranking mode is recorded as:
+
+  affective_rerank_mode = qwen_gate_affective
+
+
+Appendix Pseudocode
+-------------------
+Algorithm: Qwen-Gated Affective Reranking
+
+Input:
+  Candidate set C after semantic reranking.
+  Each candidate x contains Qwen fields, DINO evidence, CLIP score, and
+  affective score `s_affective_final`.
+
+For each candidate x in C:
+  Convert Qwen label to an ordinal semantic gate:
+    yes       -> 3
+    uncertain -> 2
+    no        -> 1
+    missing   -> 0
+
+  key(x) = (
+    qwen_gate(x),
+    s_affective_final(x),
+    qwen_confidence(x),
+    dino_max_score(x),
+    dino_num_boxes(x),
+    clip_score(x)
+  )
+
+Return:
+  Candidates sorted by key(x) in descending lexicographic order.
+
+
+Why Use A Lexicographic Rule?
+-----------------------------
+The affective score should refine the ranking among semantically plausible
+candidates, not override semantic correctness. A weighted sum could promote an
+image with a high affective score even if Qwen judges that the physical target is
+absent. The lexicographic rule avoids this issue by using Qwen semantic validity
+as a gate before applying affective alignment.
+
+This makes the ranking interpretable:
+
+1. First, prefer candidates that satisfy the required physical target.
+2. Within the same semantic-validity level, prefer stronger affective alignment.
+3. Use confidence, DINO evidence, and CLIP score as tie-breakers.
+
+
+Relation To Evaluation
+----------------------
+This stage is useful for testing whether the affective module improves retrieval
+quality beyond the semantic module. In manual evaluation, the same candidate
+pool can be compared under two ranks:
+
+- Semantic rank:
+  `qwen_rank` or the semantic-stage `final_rank`.
+
+- Affective rank:
+  the final `final_rank` after `rerank_affective.py`.
+
+Recommended metrics:
+
+- Precision@K for physical match.
+- Precision@K for affective match.
+- Precision@K for overall match.
+
+The main expected gain of the affective reranking stage should appear in
+affective precision and overall precision, while preserving high physical
+precision from the semantic stage.
+
+
+Suggested Wording For The Paper
+-------------------------------
+We introduce a Qwen-gated affective reranking stage after semantic verification.
+Given semantically reranked candidates, we sort images in descending
+lexicographic order of
+
+  (g, s_aff, q, d_s, d_c, s_clip),
+
+where g denotes Qwen semantic validity, s_aff is the affective alignment score,
+q is Qwen confidence, d_s and d_c are DINO evidence score and count, and s_clip
+is the CLIP retrieval score. This design treats semantic correctness as a hard
+priority while using affective alignment to refine the ranking among valid
+candidates.
+
+
+Notes On `s_affective_final`
+----------------------------
+The affective score is produced before this reranking stage. In the current
+pipeline, `s_affective_final` aggregates per-affective-term scores computed from
+fine-tuned OpenCLIP text-image similarity and PP2-axis affective projection.
+The reranker itself does not recompute this score; it only uses it as an input
+ranking signal.

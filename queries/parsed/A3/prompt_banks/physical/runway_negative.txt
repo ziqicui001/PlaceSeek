@@ -1,0 +1,6 @@
+a vehicle road, car lane, or active traffic area
+a bicycle lane or moped lane
+a tram track or bus-only lane
+a path blocked by fences, barriers, or parked vehicles
+a surface with heavy obstacles making it hard to pass
+severely broken, flooded, or deeply uneven pavement

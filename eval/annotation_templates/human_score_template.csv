@@ -1,0 +1,2 @@
+task_id,query_id,category,method,rank,image_id,image_path,longitude,latitude,overall_match,physical_evidence,quiet_reading,safe_comfortable,greenery_level,shade_level,notes
+M1,M1,mixed_tension_aware,PlaceSeek_A,1,,,,,,,,,,,

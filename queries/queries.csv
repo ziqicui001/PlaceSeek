@@ -1,0 +1,11 @@
+paper_id,workspace_id,intent_type,query_text,parsed_dir
+AO1,A1,activity-oriented,"I want to find a walkable street surrounded by vintage-style historic buildings.",queries/parsed/A1
+AO2,A2,activity-oriented,"a safe, quiet place with lots of greenery where people can read outdoors.",queries/parsed/A2
+AO3,A3,activity-oriented,"a tree-lined shaded path suitable for jogging.",queries/parsed/A3
+MI1,A4,mixed-intent,"I'm looking for a romantic public square with visible statue or sculptures.",queries/parsed/A4
+MI2,A5,mixed-intent,"I'm looking for a lively waterside place in the city.",queries/parsed/A5
+MI3,M2,mixed-intent,"I want to find a modern urban place with visible skyscrapers around me.",queries/parsed/M2
+OO1,M3,object-oriented,"a well-maintained street with artistic murals or graffiti.",queries/parsed/M3
+OO2,P2,object-oriented,"I'm looking for a tree-lined street with tram tracks running down the middle.",queries/parsed/P2
+PO1,M4,perception-oriented,"a relaxing and comfortable public square.",queries/parsed/M4
+PO2,P4,perception-oriented,"a wealthy and safe street.",queries/parsed/P4

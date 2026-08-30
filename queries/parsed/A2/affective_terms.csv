@@ -1,0 +1,3 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+safe,positive,explicit,safety,safe,Directly stated requirement for safety.
+quiet,positive,explicit,quietness,quiet,Directly stated requirement for quietness.

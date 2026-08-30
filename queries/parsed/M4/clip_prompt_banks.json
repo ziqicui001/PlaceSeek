@@ -1,0 +1,114 @@
+{
+  "task_id": "M4",
+  "query": "a relaxing and comfortable public square.",
+  "source_parsed_intent": "7_QueryTasks\\llm_parsed_v2\\M4\\parsed_intent.json",
+  "prompt_banks": {
+    "items": [
+      {
+        "term": "public square",
+        "kind": "physical",
+        "source": "explicit",
+        "prompts": [
+          "a public square",
+          "city plaza",
+          "urban square",
+          "town square",
+          "public plaza",
+          "open plaza",
+          "central square in a city",
+          "a square with people",
+          "public open space in a city",
+          "gathering place in a town"
+        ],
+        "expansion_notes": "Expanded to common synonyms and visual scene variants of public urban squares or plazas, using short noun phrases and contextual city/town language."
+      },
+      {
+        "term": "bench",
+        "kind": "physical",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a bench",
+          "benches in a public square",
+          "public seating",
+          "street bench",
+          "bench under a tree",
+          "a bench in the plaza",
+          "seating in a square",
+          "park bench in urban plaza"
+        ],
+        "expansion_notes": "Bench prompt variants reflect seating commonly seen in city squares or plazas, including synonyms and short context phrases."
+      },
+      {
+        "term": "greenery",
+        "kind": "physical",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "greenery",
+          "urban greenery",
+          "trees and plants in a square",
+          "a square with trees",
+          "vegetation in plaza",
+          "plantings in public square",
+          "flowers and shrubs in plaza",
+          "nature in urban square"
+        ],
+        "expansion_notes": "Greenery expanded to relate specifically to visible vegetation within plazas and public squares, incorporating synonyms and microcontexts."
+      },
+      {
+        "term": "relaxing",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a relaxing public square",
+          "relaxing urban plaza",
+          "peaceful square",
+          "calm plaza",
+          "an outdoor place for relaxing",
+          "relaxing city plaza"
+        ],
+        "expansion_notes": "Affective expansions tie relaxation to the context of public squares and plazas, using perception/adjective style prompt fragments."
+      },
+      {
+        "term": "comfortable",
+        "kind": "affective",
+        "source": "explicit",
+        "prompts": [
+          "a comfortable public square",
+          "comfortable urban plaza",
+          "a plaza with comfortable seating",
+          "a cozy outdoor square",
+          "comfortable place to sit outside"
+        ],
+        "expansion_notes": "Comfortable expanded to phrases expressing the feeling and associated attributes suitable for CLIP retrieval with urban or outdoor seating context."
+      },
+      {
+        "term": "inviting",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "an inviting public square",
+          "inviting urban plaza",
+          "a welcoming city square",
+          "plaza with inviting atmosphere",
+          "an open, inviting plaza"
+        ],
+        "expansion_notes": "Inviting prompt expansions oriented toward place-perception and atmosphere, contextualized to plazas and squares."
+      },
+      {
+        "term": "pleasant",
+        "kind": "affective",
+        "source": "inferred_from_archetype",
+        "prompts": [
+          "a pleasant public square",
+          "pleasant urban plaza",
+          "nice and pleasant city plaza",
+          "plaza with a pleasant atmosphere"
+        ],
+        "expansion_notes": "Pleasant prompt variants are short, affective perceptions tied to squares/plazas, using simple and contextual formulations."
+      }
+    ]
+  },
+  "model": "gpt-4.1",
+  "expanded_at": "2026-06-02T07:53:07.480854+00:00",
+  "parser_version": "v2"
+}

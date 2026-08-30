@@ -1,0 +1,50 @@
+# Credentials — never commit
+api_key*
+*.env
+.env*
+*secret*
+*credential*
+*token*
+
+# Street-view imagery cannot be redistributed under the Google Maps Platform
+# terms of service. Only data/svi_index.csv (panorama ids and coordinates) is
+# public; see data/README.md.
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+static/
+pano_all/
+views_4/
+views_8/
+perspective_views/
+
+# Model weights and embedding stores are distributed out of band
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.mmap
+*.npy
+*.npz
+*.parquet
+*.faiss
+*.index
+emb_out*/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

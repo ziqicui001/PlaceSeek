@@ -1,0 +1,3 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+safe,positive,explicit,safety,safe,Safety is an explicit affective requirement.
+quiet,positive,explicit,quietness,quiet,Quietness is an explicit affective requirement.

@@ -1,0 +1,2 @@
+term,polarity,source,dimension,query_evidence,inference_chain
+well-maintained,positive,explicit,maintenance/cleanliness,well-maintained street,"The query directly uses the term, representing positive maintenance and orderliness."
